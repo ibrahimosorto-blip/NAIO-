@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="NAIO Photography Studio. Fotografía profesional, retratos, eventos y sesiones especiales.">
+  <title>NAIO Photography Studio | Capturing Moments</title>
+  <link rel="icon" type="image/webp" href="assets/naio-logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="NAIO Photography Studio, inicio">
+        <img class="brand-logo" src="assets/naio-logo.webp" alt="Logotipo de NAIO Photography Studio">
+      </a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#equipo">Propietarios</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#portafolio">Portafolio</a></li>
+        <li><a href="#experiencias">Experiencias</a></li>
+        <li><a href="#paquetes">Paquetes</a></li>
+        <li><a class="nav-cta" href="#reservaciones">Reservar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">01 / Bienvenidos a NAIO</p>
+        <h1>El arte de<br>capturar <em>momentos.</em></h1>
+        <p class="hero-description">Cada fotografía tiene una historia. Transformamos instantes especiales en recuerdos que merecen permanecer para siempre.</p>
+        <div class="hero-actions">
+          <a class="button button-red" href="#portafolio">Explorar portafolio</a>
+          <a class="button button-outline" href="#reservaciones">Reservar sesión</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85" alt="Cámara fotográfica profesional">
+        <span class="image-note">Stories worth keeping</span>
+      </div>
+    </section>
+
+    <div class="brand-strip">CAPTURING MOMENTS <span>✦</span> CREATING MEMORIES</div>
+
+    <section class="section container about" id="nosotros">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1000&q=85" alt="Fotógrafo trabajando en una sesión">
+      </div>
+      <div class="about-copy reveal">
+        <p class="eyebrow">02 / Nuestra identidad</p>
+        <h2>Más que una imagen, <em>una historia.</em></h2>
+        <p>NAIO Photography Studio nace de la pasión por la fotografía y el deseo de conservar momentos que tienen un significado especial.</p>
+        <p>Nuestra visión es ofrecer experiencias fotográficas donde la creatividad, la calidad y la atención a cada detalle sean protagonistas.</p>
+        <p>Trabajamos para que cada sesión refleje la personalidad y esencia de quienes confían en nosotros.</p>
+        <a class="text-link" href="#servicios">Descubre lo que hacemos <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="section team" id="equipo">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Las personas detrás de NAIO</p>
+          <h2>Conoce a los propietarios</h2>
+          <span class="gold-rule"></span>
+          <p>Un proyecto construido con pasión por la imagen, la creatividad y los momentos que merecen ser recordados.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <img src="assets/owner-1.webp" alt="Retrato de Ibrahim Osorto, propietario de NAIO Photography Studio">
+            <div class="team-copy">
+              <p class="eyebrow">Equipo fundador</p>
+              <h3>Ibrahim Osorto</h3>
+              <p>Propietario de NAIO Photography Studio y parte del equipo que impulsa este proyecto fotográfico. Su compromiso es contribuir al crecimiento del estudio y a la creación de recuerdos especiales para cada cliente.</p>
+            </div>
+          </article>
+          <article class="team-card reveal">
+            <img src="assets/owner-2.webp" alt="Retrato de Amy Osorto, propietaria de NAIO Photography Studio">
+            <div class="team-copy">
+              <p class="eyebrow">Equipo fundador</p>
+              <h3>Amy Osorto</h3>
+              <p>Propietaria de NAIO Photography Studio y parte fundamental de este proyecto. Contribuye a construir una experiencia cercana y especial para las personas que confían sus recuerdos al estudio.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicios">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Lo que hacemos</p>
+          <h2>Nuestros servicios</h2>
+          <span class="gold-rule"></span>
+          <p>Experiencias visuales diseñadas para cada ocasión.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal"><span class="service-number">01</span><h3>Retratos</h3><p>Sesiones individuales, retratos personales, fotografía profesional y artística.</p></article>
+          <article class="service-card reveal"><span class="service-number">02</span><h3>Eventos</h3><p>Bodas, cumpleaños, graduaciones y celebraciones especiales.</p></article>
+          <article class="service-card reveal"><span class="service-number">03</span><h3>Fotografía comercial</h3><p>Imágenes para empresas, productos, marcas y proyectos profesionales.</p></article>
+          <article class="service-card reveal"><span class="service-number">04</span><h3>Familia</h3><p>Sesiones familiares y recuerdos que merecen conservarse.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container portfolio" id="portafolio">
+      <div class="section-heading">
+        <p class="eyebrow">05 / Nuestro trabajo</p>
+        <h2>Historias en imágenes</h2>
+        <span class="gold-rule"></span>
+        <p>Selecciona una fotografía para verla en grande.</p>
+      </div>
+      <div class="gallery">
+        <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar retrato femenino">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85" alt="Retrato femenino">
+          <span>Portraits</span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar retrato masculino">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85" alt="Retrato masculino">
+          <span>Personal</span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar fotografía de boda">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Fotografía de boda">
+          <span>Weddings</span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar fotografía de celebración">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85" alt="Celebración especial">
+          <span>Events</span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar fotografía de evento">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=85" alt="Evento especial">
+          <span>Celebrations</span>
+        </button>
+        <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar sesión creativa">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85" alt="Sesión de retrato">
+          <span>Creative</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section experience" id="experiencias">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">06 / Experiencias</p>
+          <h2>Tu historia importa</h2>
+          <span class="gold-rule"></span>
+        </div>
+        <div class="experience-panel">
+          <p class="quote-mark">“</p>
+          <h3>Una experiencia para recordar.</h3>
+          <p>Desde el primer contacto hasta la entrega de tus fotografías, nuestro propósito es cuidar cada detalle y ofrecerte una experiencia profesional, cercana y memorable.</p>
+          <p class="note">Espacio reservado para testimonios reales de nuestros clientes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section packages" id="paquetes">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">07 / Opciones</p>
+          <h2>Paquetes fotográficos</h2>
+          <span class="gold-rule"></span>
+          <p>Elige la experiencia que mejor se adapte a tu ocasión.</p>
+        </div>
+        <div class="package-grid">
+          <article class="package-card reveal"><p class="eyebrow">01 / Essential</p><h3>Essential Session</h3><p>Una sesión ideal para retratos individuales y fotografías personales.</p><strong>Consultar precio</strong><a class="button button-outline" href="#reservaciones">Solicitar información</a></article>
+          <article class="package-card featured reveal"><span class="popular">DESTACADO</span><p class="eyebrow">02 / Premium</p><h3>Premium Session</h3><p>Una experiencia fotográfica con atención especial a cada detalle.</p><strong>Consultar precio</strong><a class="button button-red" href="#reservaciones">Solicitar información</a></article>
+          <article class="package-card reveal"><p class="eyebrow">03 / Events</p><h3>Special Events</h3><p>Cobertura fotográfica para ocasiones y celebraciones especiales.</p><strong>Cotización personalizada</strong><a class="button button-outline" href="#reservaciones">Solicitar información</a></article>
+        </div>
+        <p class="pricing-note">Los paquetes y precios son editables. Confirma los servicios y tarifas antes de publicar.</p>
+      </div>
+    </section>
+
+    <section class="section booking" id="reservaciones">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">08 / Tu próxima sesión</p>
+          <h2>Reserva tu experiencia</h2>
+          <span class="gold-rule"></span>
+          <p>Completa tus datos y prepara tu solicitud por WhatsApp.</p>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <div class="form-group"><label for="name">Nombre completo</label><input id="name" name="name" autocomplete="name" required placeholder="Tu nombre"></div>
+          <div class="form-group"><label for="phone">Teléfono</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="Tu número"></div>
+          <div class="form-group"><label for="service">Tipo de sesión</label><select id="service" name="service" required><option value="">Seleccionar servicio</option><option>Retratos</option><option>Fotografía familiar</option><option>Eventos</option><option>Fotografía comercial</option><option>Otra consulta</option></select></div>
+          <div class="form-group"><label for="date">Fecha preferida</label><input id="date" name="date" type="date"></div>
+          <div class="form-group full"><label for="message">Cuéntanos sobre tu sesión</label><textarea id="message" name="message" rows="4" placeholder="Describe tu idea o evento..."></textarea></div>
+          <button class="button button-red full" type="submit">Enviar solicitud por WhatsApp</button>
+          <p class="form-note full">Al enviar, WhatsApp se abrirá con tu solicitud preparada. No se guardan datos en este sitio.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section contact" id="contacto">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">09 / Estamos para ti</p>
+          <h2>Hablemos de tu próxima historia</h2>
+          <span class="gold-rule"></span>
+          <p>Estamos listos para ayudarte a crear recuerdos que permanecerán para siempre.</p>
+        </div>
+        <a class="button button-red" data-whatsapp href="#" target="_blank" rel="noopener">Contactar por WhatsApp</a>
+        <div class="social-links">
+          <a href="https://www.instagram.com/naiophotography?lqvp=Nm9mZWI4Mjk1YnM3" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/share/157wpBabghU/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-logo-link" href="#inicio" aria-label="Volver al inicio">
+      <img class="footer-logo-image" src="assets/naio-logo.webp" alt="NAIO Photography Studio">
+    </a>
+    <p>Capturing moments. Creating memories.</p>
+    <p class="copyright">© <span id="year"></span> NAIO Photography Studio. Todos los derechos reservados.</p>
+  </footer>
+
+  <a class="whatsapp-float" data-whatsapp href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">WhatsApp ↗</a>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" hidden>
+    <button class="lightbox-close" id="closeLightbox" type="button" aria-label="Cerrar fotografía">×</button>
+    <img id="lightboxImage" src="" alt="">
+  </div>
+</body>
+</html>
