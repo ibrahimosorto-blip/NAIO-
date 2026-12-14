@@ -3,3 +3,5 @@
 .image-upload-field{padding:14px;border:1px dashed var(--gold);border-radius:6px;background:#fffcf5;margin-top:18px}.image-upload-field .photo-preview{max-width:260px;height:160px}.photo-preview[hidden]{display:none}
 
 .packages-editor{display:grid;gap:12px}.packages-editor .package-row{margin:0;padding:18px;border:1px solid var(--line);border-radius:6px;background:#fffdfa}.packages-editor label:has(input[type="checkbox"]){display:flex;align-items:center;gap:9px}.packages-editor input[type="checkbox"]{width:auto}
+
+.experiences-editor{display:grid;gap:14px}.experiences-editor .experience-row{padding:18px;border:1px solid var(--line);border-radius:7px;background:#fffdfa}.experience-row textarea{width:100%}.experience-row .photo-preview{max-width:260px;height:160px}.package-row textarea{width:100%}
