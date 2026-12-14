@@ -190,3 +190,15 @@ button, input, select, textarea { font: inherit; }
 .gallery.gallery-carousel{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;padding:8px 2px 22px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain}.gallery.gallery-carousel .gallery-item{flex:0 0 clamp(250px,32vw,390px);scroll-snap-align:start}.gallery.gallery-carousel::-webkit-scrollbar{height:8px}.gallery.gallery-carousel::-webkit-scrollbar-thumb{background:#c9a64b;border-radius:20px}.gallery.gallery-carousel::-webkit-scrollbar-track{background:#f2eadf;border-radius:20px}@media(max-width:600px){.gallery.gallery-carousel .gallery-item{flex-basis:82vw}}
 
 .experience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:stretch}.experience-grid .experience-panel{width:100%;max-width:none;display:flex;flex-direction:column;align-items:center}.experience-grid .experience-panel img{width:100%;max-height:360px;object-fit:cover;margin-top:24px}
+
+/* Portfolio grouped by category */
+.gallery-category{margin:34px 0 42px}
+.gallery-category-title{font-family:"Playfair Display",serif;font-size:25px;font-weight:500;color:var(--red);margin:0 0 18px}
+.gallery-category-track{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;padding:6px 2px 20px;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
+.gallery-category-track .gallery-item{flex:0 0 clamp(250px,32vw,390px);scroll-snap-align:start}
+.gallery-category-track::-webkit-scrollbar{height:8px}
+.gallery-category-track::-webkit-scrollbar-thumb{background:#c9a64b;border-radius:20px}
+.gallery-category-track::-webkit-scrollbar-track{background:#f2eadf;border-radius:20px}
+@media(max-width:600px){.gallery-category-track .gallery-item{flex-basis:82vw}}
+.gallery-bulk-upload{padding:18px;border:1px solid var(--line);border-radius:7px;background:#fffdfa;margin:18px 0}
+.gallery-bulk-upload .upload-tip{margin-bottom:0}
