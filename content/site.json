@@ -2,8 +2,7 @@
   "hero": {
     "eyebrow": "01 / Bienvenidos a NAIO",
     "title": "El arte de capturar momentos especiales ahora",
-    "description": "Cada fotografía tiene una historia. Transformamos instantes especiales en recuerdos que merecen permanecer para siempre.",
-    "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85"
+    "description": "Cada fotografía tiene una historia. Transformamos instantes especiales en recuerdos que merecen permanecer para siempre."
   },
   "about": {
     "eyebrow": "02 / Nuestra identidad",
@@ -12,19 +11,16 @@
       "NAIO Photography Studio nace de la pasión por la fotografía y el deseo de conservar momentos que tienen un significado especial.",
       "Nuestra visión es ofrecer experiencias fotográficas donde la creatividad, la calidad y la atención a cada detalle sean protagonistas.",
       "Trabajamos para que cada sesión refleje la personalidad y esencia de quienes confían en nosotros."
-    ],
-    "image": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1000&q=85"
+    ]
   },
   "owners": [
     {
       "name": "Ibrahim Osorto",
-      "description": "Ibrahim Osorto es cofundador de NAIO Photography Studio y comparte la pasión por convertir momentos importantes en recuerdos que perduran. Su mirada está puesta en la calidad de cada imagen, el cuidado de los detalles y una experiencia fotográfica profesional, auténtica y cercana. Junto al equipo de NAIO, impulsa una propuesta creativa en la que cada historia merece ser contada con sensibilidad y propósito.",
-      "image": "assets/owner-1.webp"
+      "description": "Ibrahim Osorto es cofundador de NAIO Photography Studio y comparte la pasión por convertir momentos importantes en recuerdos que perduran. Su mirada está puesta en la calidad de cada imagen, el cuidado de los detalles y una experiencia fotográfica profesional, auténtica y cercana. Junto al equipo de NAIO, impulsa una propuesta creativa en la que cada historia merece ser contada con sensibilidad y propósito."
     },
     {
       "name": "Amy Osorto",
-      "description": "Amy Osorto es cofundadora de NAIO Photography Studio y aporta calidez, sensibilidad y atención a la esencia de cada historia. Cree en el valor de los pequeños detalles y en la capacidad de una fotografía para conservar emociones genuinas. Su aporte al proyecto se refleja en el trato cercano y en el compromiso de crear un ambiente agradable, donde cada persona pueda sentirse cómoda y disfrutar plenamente de su sesión.",
-      "image": "assets/owner-2.webp"
+      "description": "Amy Osorto es cofundadora de NAIO Photography Studio y aporta calidez, sensibilidad y atención a la esencia de cada historia. Cree en el valor de los pequeños detalles y en la capacidad de una fotografía para conservar emociones genuinas. Su aporte al proyecto se refleja en el trato cercano y en el compromiso de crear un ambiente agradable, donde cada persona pueda sentirse cómoda y disfrutar plenamente de su sesión."
     }
   ],
   "services": [
@@ -54,37 +50,37 @@
       "image": "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1600&q=90",
       "title": "Newborn",
       "category": "Newborn",
-      "description": "Fotografía de recién nacidos."
+      "description": ""
     },
     {
       "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90",
       "title": "Portraits",
       "category": "Retratos",
-      "description": "Retrato femenino."
+      "description": ""
     },
     {
       "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=90",
       "title": "Weddings",
       "category": "Bodas",
-      "description": "Fotografía de boda."
+      "description": ""
     },
     {
       "image": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=90",
       "title": "Events",
       "category": "Eventos",
-      "description": "Celebración especial."
+      "description": ""
     },
     {
       "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=90",
       "title": "Celebrations",
       "category": "Celebraciones",
-      "description": "Evento especial."
+      "description": ""
     },
     {
       "image": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=90",
       "title": "Creative",
       "category": "Retratos",
-      "description": "Sesión creativa."
+      "description": ""
     }
   ],
   "contact": {
