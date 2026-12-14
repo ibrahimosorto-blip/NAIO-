@@ -87,5 +87,34 @@
     "whatsapp": "50493674601",
     "instagram": "https://www.instagram.com/naiophotography?lqvp=Nm9mZWI4Mjk1YnM3",
     "facebook": "https://www.facebook.com/share/157wpBabghU/"
-  }
+  },
+  "experience": {
+    "title": "Tu historia importa",
+    "heading": "Una experiencia para recordar.",
+    "description": "Desde el primer contacto hasta la entrega de tus fotografías, nuestro propósito es cuidar cada detalle y ofrecerte una experiencia profesional, cercana y memorable.",
+    "note": "Espacio reservado para testimonios reales de nuestros clientes."
+  },
+  "packages": [
+    {
+      "eyebrow": "01 / Essential",
+      "title": "Essential Session",
+      "description": "Una sesión ideal para retratos individuales y fotografías personales.",
+      "price": "Consultar precio",
+      "featured": false
+    },
+    {
+      "eyebrow": "02 / Premium",
+      "title": "Premium Session",
+      "description": "Una experiencia fotográfica con atención especial a cada detalle.",
+      "price": "Consultar precio",
+      "featured": true
+    },
+    {
+      "eyebrow": "03 / Events",
+      "title": "Special Events",
+      "description": "Cobertura fotográfica para ocasiones y celebraciones especiales.",
+      "price": "Cotización personalizada",
+      "featured": false
+    }
+  ]
 }
