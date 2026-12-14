@@ -1,6 +1,6 @@
 // NAIO Photography Studio — JavaScript
 // WhatsApp oficial de NAIO. Formato internacional, solo números.
-const WHATSAPP_NUMBER = "50493674601";
+let WHATSAPP_NUMBER = "50493674601";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Menú móvil
@@ -99,4 +99,70 @@ document.addEventListener("DOMContentLoaded", () => {
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(details)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   });
+
+  // Contenido editable: se publica desde content/site.json.
+  fetch("/content/site.json", { cache: "no-store" })
+    .then(response => response.ok ? response.json() : Promise.reject(new Error("No se pudo cargar el contenido")))
+    .then(data => {
+      const heroTitle = document.getElementById("editableHeroTitle");
+      if (heroTitle && data.hero?.title) heroTitle.textContent = data.hero.title;
+      const heroDescription = document.getElementById("editableHeroDescription");
+      if (heroDescription && data.hero?.description) heroDescription.textContent = data.hero.description;
+
+      const aboutTitle = document.getElementById("editableAboutTitle");
+      if (aboutTitle && data.about?.title) aboutTitle.textContent = data.about.title;
+      (data.about?.paragraphs || []).forEach((paragraph, index) => {
+        const element = document.querySelector(`[data-about-paragraph="${index}"]`);
+        if (element) element.textContent = paragraph;
+      });
+
+      (data.owners || []).forEach((owner, index) => {
+        const name = document.querySelector(`[data-owner-name="${index}"]`);
+        const description = document.querySelector(`[data-owner-description="${index}"]`);
+        if (name) name.textContent = owner.name || "";
+        if (description) description.textContent = owner.description || "";
+      });
+
+      const servicesGrid = document.getElementById("editableServices");
+      if (servicesGrid && Array.isArray(data.services)) {
+        servicesGrid.replaceChildren();
+        data.services.forEach((service, index) => {
+          const card = document.createElement("article");
+          card.className = "service-card reveal";
+          const number = document.createElement("span");
+          number.className = "service-number";
+          number.textContent = String(index + 1).padStart(2, "0");
+          const title = document.createElement("h3");
+          title.textContent = service.title || "";
+          const description = document.createElement("p");
+          description.textContent = service.description || "";
+          card.append(number, title, description);
+          servicesGrid.append(card);
+          if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(entries => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.12 });
+            observer.observe(card);
+          } else {
+            card.classList.add("visible");
+          }
+        });
+      }
+
+      if (data.contact?.whatsapp) WHATSAPP_NUMBER = data.contact.whatsapp;
+      document.querySelectorAll("[data-whatsapp]").forEach(link => {
+        link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+      });
+      const instagram = document.querySelector('.social-links a[href*="instagram.com"]');
+      const facebook = document.querySelector('.social-links a[href*="facebook.com"]');
+      if (instagram && data.contact?.instagram) instagram.href = data.contact.instagram;
+      if (facebook && data.contact?.facebook) facebook.href = data.contact.facebook;
+    })
+    .catch(error => console.warn("NAIO content:", error.message));
+
 });
