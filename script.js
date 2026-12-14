@@ -22,19 +22,28 @@ document.addEventListener("DOMContentLoaded",()=>{
  (data.owners||[]).forEach((o,i)=>{const n=document.querySelector(`[data-owner-name="${i}"]`),d=document.querySelector(`[data-owner-description="${i}"]`),img=document.querySelector(`[data-owner-image="${i}"]`);if(n)n.textContent=o.name||"";if(d)d.textContent=o.description||"";if(img&&o.image)setImage(img,o.image);});
  const services=document.getElementById("editableServices");if(services&&Array.isArray(data.services)){services.replaceChildren();data.services.forEach((s,i)=>{const card=document.createElement("article");card.className="service-card reveal";const num=document.createElement("span");num.className="service-number";num.textContent=String(i+1).padStart(2,"0");const h=document.createElement("h3");h.textContent=s.title||"";const p=document.createElement("p");p.textContent=s.description||"";card.append(num,h,p);services.append(card);if(observer)observer.observe(card);else card.classList.add("visible");});}
  const gallery=document.querySelector(".gallery");if(gallery&&Array.isArray(data.gallery)){
- gallery.replaceChildren();gallery.classList.remove("gallery-carousel");
+ gallery.replaceChildren();gallery.classList.add("gallery-organized");
+ const normalizeCategory=value=>{const raw=(value||"Otros").trim();const key=raw.toLowerCase();const aliases={"retratos":"Portraits","portrait":"Portraits","portraits":"Portraits","bodas":"Weddings","wedding":"Weddings","weddings":"Weddings","eventos":"Events","event":"Events","events":"Events","celebraciones":"Celebrations","celebration":"Celebrations","celebrations":"Celebrations","newborn":"Newborn","creative":"Creative"};return aliases[key]||raw;};
  const groups=new Map();
- data.gallery.forEach(item=>{const category=(item.category||"Otros").trim()||"Otros";if(!groups.has(category))groups.set(category,[]);groups.get(category).push(item);});
- groups.forEach((items,category)=>{
-  const section=document.createElement("section");section.className="gallery-category";
-  const heading=document.createElement("h3");heading.className="gallery-category-title";heading.textContent=category;
+ data.gallery.forEach(item=>{const category=normalizeCategory(item.category||item.title);if(!groups.has(category))groups.set(category,[]);groups.get(category).push(item);});
+ const order=["Newborn","Portraits","Weddings","Events","Celebrations","Creative"];
+ [...groups.keys()].sort((a,b)=>{const ai=order.indexOf(a),bi=order.indexOf(b);return (ai<0?99:ai)-(bi<0?99:bi);}).forEach((category,groupIndex)=>{
+  const items=groups.get(category),section=document.createElement("section");section.className="gallery-category";
+  const heading=document.createElement("div");heading.className="gallery-category-heading";
+  const titleWrap=document.createElement("div"),eyebrow=document.createElement("p");eyebrow.className="gallery-category-eyebrow";eyebrow.textContent="NAIO PORTFOLIO · "+String(groupIndex+1).padStart(2,"0");
+  const title=document.createElement("h3");title.className="gallery-category-title";title.textContent=category;
+  titleWrap.append(eyebrow,title);
+  const count=document.createElement("span");count.className="gallery-category-count";
+  const total=items.reduce((sum,item)=>sum+(Array.isArray(item.images)&&item.images.length?item.images.length:(item.image?1:0)),0);
+  count.textContent=String(total).padStart(2,"0")+" "+(total===1?"FOTOGRAFÍA":"FOTOGRAFÍAS");
+  heading.append(titleWrap,count);
   const track=document.createElement("div");track.className="gallery-category-track";
   items.forEach(item=>{
    const imageList=Array.isArray(item.images)&&item.images.length?item.images:(item.image?[item.image]:[]);
    imageList.forEach((imagePath,imageIndex)=>{
     const button=document.createElement("button");button.type="button";button.className="gallery-item reveal";button.dataset.full=imagePath;button.setAttribute("aria-label","Ampliar "+(item.title||category)+" "+(imageIndex+1));
-    const img=document.createElement("img");img.src=imagePath;img.alt=(item.title||"Fotografía "+category)+" "+(imageIndex+1);img.loading="lazy";
-    const caption=document.createElement("span");caption.textContent=imageList.length>1?(item.title||category)+" · "+(imageIndex+1):(item.title||category);button.append(img,caption);track.append(button);
+    const img=document.createElement("img");img.src=imagePath;img.alt=(item.title||category)+" "+(imageIndex+1);img.loading="lazy";
+    const caption=document.createElement("span");caption.textContent=imageList.length>1?(item.title||category)+" · "+String(imageIndex+1).padStart(2,"0"):(item.title||category);button.append(img,caption);track.append(button);
     if(observer)observer.observe(button);else button.classList.add("visible");
    });
   });
