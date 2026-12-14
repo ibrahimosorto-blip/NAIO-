@@ -1,60 +1,15 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>NAIO Admin | Panel de administración</title>
-  <link rel="stylesheet" href="admin.css">
-  <script src="admin.js" defer></script>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="NAIO Photography Studio">NAIO <span>ADMIN</span></a>
-    <div class="top-actions"><a href="/" target="_blank" rel="noopener">Ver sitio ↗</a><button id="reload" class="quiet" type="button">Recargar</button></div>
-  </header>
-  <main class="layout">
-    <aside class="sidebar">
-      <p class="overline">PANEL DE CONTROL</p>
-      <h1>Administrar sitio</h1>
-      <p class="muted">Edita los textos principales de NAIO Photography Studio.</p>
-      <nav>
-        <a href="#hero">Inicio</a><a href="#about">Quiénes somos</a><a href="#owners">Equipo</a><a href="#services">Servicios</a><a href="#contact">Contacto</a>
-      </nav>
-      <div class="sidebar-note"><span class="lock">◆</span><p>Área privada. Los cambios se guardan en GitHub y se publican automáticamente cuando Cloudflare esté conectado a esta rama.</p></div>
-    </aside>
-    <section class="editor">
-      <div class="page-heading"><div><p class="overline">NAIO PHOTOGRAPHY STUDIO</p><h2>Contenido de tu página</h2><p class="muted">Modifica los campos y guarda tus cambios.</p></div><span class="status" id="status">Conectando…</span></div>
-      <form id="contentForm">
-        <section class="panel" id="hero"><div class="panel-heading"><span>01</span><div><h3>Sección principal</h3><p>El primer mensaje que ven tus visitantes.</p></div></div>
-          <label>Texto pequeño<input name="heroEyebrow" maxlength="100"></label>
-          <label>Título principal<input name="heroTitle" maxlength="150"></label>
-          <label>Descripción<textarea name="heroDescription" rows="3" maxlength="500"></textarea></label>
-        </section>
-        <section class="panel" id="about"><div class="panel-heading"><span>02</span><div><h3>Quiénes somos</h3><p>Presentación del estudio.</p></div></div>
-          <label>Título<input name="aboutTitle" maxlength="150"></label>
-          <label>Primer párrafo<textarea name="aboutP1" rows="3" maxlength="700"></textarea></label>
-          <label>Segundo párrafo<textarea name="aboutP2" rows="3" maxlength="700"></textarea></label>
-          <label>Tercer párrafo<textarea name="aboutP3" rows="3" maxlength="700"></textarea></label>
-        </section>
-        <section class="panel" id="owners"><div class="panel-heading"><span>03</span><div><h3>Equipo fundador</h3><p>Descripciones de Ibrahim y Amy.</p></div></div>
-          <label>Nombre de la primera persona<input name="owner1Name" maxlength="100"></label>
-          <label>Descripción<textarea name="owner1Description" rows="4" maxlength="1000"></textarea></label>
-          <label>Nombre de la segunda persona<input name="owner2Name" maxlength="100"></label>
-          <label>Descripción<textarea name="owner2Description" rows="4" maxlength="1000"></textarea></label>
-        </section>
-        <section class="panel" id="services"><div class="panel-heading"><span>04</span><div><h3>Servicios</h3><p>Edita los servicios existentes. Puedes cambiar sus nombres y descripciones.</p></div></div>
-          <div id="servicesEditor" class="services-editor"></div>
-        </section>
-        <section class="panel" id="contact"><div class="panel-heading"><span>05</span><div><h3>Contacto y redes</h3><p>Información para que tus clientes se comuniquen contigo.</p></div></div>
-          <label>WhatsApp (código de país + número, solo dígitos)<input name="whatsapp" inputmode="numeric" maxlength="16"></label>
-          <label>Enlace de Instagram<input name="instagram" type="url"></label>
-          <label>Enlace de Facebook<input name="facebook" type="url"></label>
-        </section>
-        <div class="savebar"><p id="saveMessage">Tus cambios aún no se han guardado.</p><button class="save-button" id="saveButton" type="submit">Guardar cambios</button></div>
-      </form>
-      <footer>NAIO Photography Studio · Panel privado</footer>
-    </section>
-  </main>
-</body>
-</html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>NAIO Admin | Panel de administración</title><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script></head>
+<body><header class="topbar"><a class="brand" href="/" aria-label="NAIO Photography Studio">NAIO <span>ADMIN</span></a><div class="top-actions"><a href="/" target="_blank" rel="noopener">Ver sitio ↗</a><button id="reload" class="quiet" type="button">Recargar</button></div></header>
+<main class="layout"><aside class="sidebar"><p class="overline">PANEL DE CONTROL</p><h1>Administrar sitio</h1><p class="muted">Edita y actualiza el contenido de NAIO Photography Studio.</p><nav><a href="#hero">Inicio</a><a href="#about">Quiénes somos</a><a href="#owners">Equipo</a><a href="#services">Servicios</a><a href="#gallery">Nuestro trabajo</a><a href="#experience">Experiencias</a><a href="#packages">Paquetes fotográficos</a><a href="#contact">Contacto</a></nav><div class="sidebar-note"><span class="lock">◆</span><p>Los cambios se guardan en GitHub. Cloudflare publica la actualización automáticamente.</p></div></aside>
+<section class="editor"><div class="page-heading"><div><p class="overline">NAIO PHOTOGRAPHY STUDIO</p><h2>Contenido de tu página</h2><p class="muted">Edita, agrega o elimina contenido y guarda al terminar.</p></div><span class="status" id="status">Conectando…</span></div>
+<form id="contentForm">
+<section class="panel" id="hero"><div class="panel-heading"><span>01</span><div><h3>Sección principal</h3><p>El primer mensaje que ven tus visitantes.</p></div></div><label>Texto pequeño<input name="heroEyebrow" maxlength="100"></label><label>Título principal<input name="heroTitle" maxlength="150"></label><label>Descripción<textarea name="heroDescription" rows="3" maxlength="500"></textarea></label></section>
+<section class="panel" id="about"><div class="panel-heading"><span>02</span><div><h3>Quiénes somos</h3><p>Presentación del estudio.</p></div></div><label>Título<input name="aboutTitle" maxlength="150"></label><label>Primer párrafo<textarea name="aboutP1" rows="3" maxlength="700"></textarea></label><label>Segundo párrafo<textarea name="aboutP2" rows="3" maxlength="700"></textarea></label><label>Tercer párrafo<textarea name="aboutP3" rows="3" maxlength="700"></textarea></label></section>
+<section class="panel" id="owners"><div class="panel-heading"><span>03</span><div><h3>Equipo fundador</h3><p>Descripciones de Ibrahim y Amy.</p></div></div><label>Nombre de la primera persona<input name="owner1Name" maxlength="100"></label><label>Descripción<textarea name="owner1Description" rows="4" maxlength="1000"></textarea></label><label>Nombre de la segunda persona<input name="owner2Name" maxlength="100"></label><label>Descripción<textarea name="owner2Description" rows="4" maxlength="1000"></textarea></label></section>
+<section class="panel" id="services"><div class="panel-heading"><span>04</span><div><h3>Servicios</h3><p>Modifica los nombres y descripciones.</p></div></div><div id="servicesEditor"></div></section>
+<section class="panel" id="gallery"><div class="panel-heading"><span>05</span><div><h3>Nuestro trabajo</h3><p>Sube fotografías para mostrarlas en un carrusel en tu página. Puedes agregar, reemplazar o eliminar fotos.</p></div></div><p class="upload-tip">Selecciona imágenes JPG, PNG o WebP. Se optimizan antes de subirlas. Después pulsa “Guardar cambios”.</p><div id="galleryEditor" class="managed-list"></div><button type="button" class="add-button" id="addGallery">＋ Agregar fotografía</button></section>
+<section class="panel" id="experience"><div class="panel-heading"><span>06</span><div><h3>Experiencias</h3><p>Comparte experiencias, historias o testimonios de tus clientes.</p></div></div><label>Texto pequeño de la sección<input name="experienceEyebrow" maxlength="100"></label><label>Título principal<input name="experienceTitle" maxlength="150"></label><div id="experiencesEditor" class="managed-list"></div><button type="button" class="add-button" id="addExperience">＋ Agregar experiencia</button></section>
+<section class="panel" id="packages"><div class="panel-heading"><span>07</span><div><h3>Paquetes fotográficos</h3><p>Edita nombre, descripción, precio y paquete destacado.</p></div></div><div id="packagesEditor" class="managed-list"></div><button type="button" class="add-button" id="addPackage">＋ Agregar paquete</button></section>
+<section class="panel" id="contact"><div class="panel-heading"><span>08</span><div><h3>Contacto y redes</h3><p>Información para tus clientes.</p></div></div><label>WhatsApp (solo dígitos)<input name="whatsapp" inputmode="numeric" maxlength="16"></label><label>Enlace de Instagram<input name="instagram" type="url"></label><label>Enlace de Facebook<input name="facebook" type="url"></label></section>
+<div class="savebar"><p id="saveMessage">Contenido cargado. Puedes comenzar a editar.</p><button class="save-button" id="saveButton" type="submit">Guardar cambios</button></div></form><footer>NAIO Photography Studio · Panel privado</footer></section></main></body></html>
