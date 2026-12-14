@@ -1,115 +1,20 @@
-const $ = (name) => document.querySelector(`[name="${name}"]`);
-const statusEl = document.getElementById("status");
-const saveMessage = document.getElementById("saveMessage");
-const saveButton = document.getElementById("saveButton");
-let currentContent = null;
-
-function setStatus(message, state = "") {
-  statusEl.textContent = message;
-  statusEl.className = `status ${state}`;
-}
-
-function setFields(data) {
-  $("heroEyebrow").value = data.hero?.eyebrow || "";
-  $("heroTitle").value = data.hero?.title || "";
-  $("heroDescription").value = data.hero?.description || "";
-  $("aboutTitle").value = data.about?.title || "";
-  $("aboutP1").value = data.about?.paragraphs?.[0] || "";
-  $("aboutP2").value = data.about?.paragraphs?.[1] || "";
-  $("aboutP3").value = data.about?.paragraphs?.[2] || "";
-  $("owner1Name").value = data.owners?.[0]?.name || "";
-  $("owner1Description").value = data.owners?.[0]?.description || "";
-  $("owner2Name").value = data.owners?.[1]?.name || "";
-  $("owner2Description").value = data.owners?.[1]?.description || "";
-  $("whatsapp").value = data.contact?.whatsapp || "";
-  $("instagram").value = data.contact?.instagram || "";
-  $("facebook").value = data.contact?.facebook || "";
-
-  const holder = document.getElementById("servicesEditor");
-  holder.replaceChildren();
-  (data.services || []).forEach((service, index) => {
-    const wrapper = document.createElement("div");
-    wrapper.className = "service-row";
-    const heading = document.createElement("strong");
-    heading.textContent = `Servicio ${index + 1}`;
-    const title = document.createElement("label");
-    title.textContent = "Nombre del servicio";
-    const titleInput = document.createElement("input");
-    titleInput.dataset.serviceTitle = index;
-    titleInput.maxLength = 100;
-    titleInput.value = service.title || "";
-    title.append(titleInput);
-    const description = document.createElement("label");
-    description.textContent = "Descripción";
-    const descInput = document.createElement("textarea");
-    descInput.dataset.serviceDescription = index;
-    descInput.rows = 3;
-    descInput.maxLength = 500;
-    descInput.value = service.description || "";
-    description.append(descInput);
-    wrapper.append(heading, title, description);
-    holder.append(wrapper);
-  });
-}
-
-function readFields() {
-  const data = structuredClone(currentContent);
-  data.hero = { eyebrow: $("heroEyebrow").value.trim(), title: $("heroTitle").value.trim(), description: $("heroDescription").value.trim() };
-  data.about = { eyebrow: data.about?.eyebrow || "02 / Nuestra identidad", title: $("aboutTitle").value.trim(), paragraphs: [$("aboutP1").value.trim(), $("aboutP2").value.trim(), $("aboutP3").value.trim()] };
-  data.owners = [
-    { name: $("owner1Name").value.trim(), description: $("owner1Description").value.trim() },
-    { name: $("owner2Name").value.trim(), description: $("owner2Description").value.trim() }
-  ];
-  data.services = (data.services || []).map((service, index) => ({
-    title: document.querySelector(`[data-service-title="${index}"]`).value.trim(),
-    description: document.querySelector(`[data-service-description="${index}"]`).value.trim()
-  }));
-  data.contact = { whatsapp: $("whatsapp").value.replace(/\D/g, ""), instagram: $("instagram").value.trim(), facebook: $("facebook").value.trim() };
-  return data;
-}
-
-async function loadContent() {
-  setStatus("Cargando contenido…");
-  try {
-    const response = await fetch("/api/content", { cache: "no-store" });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "No se pudo cargar el contenido.");
-    currentContent = data;
-    setFields(data);
-    setStatus("Conectado", "ok");
-    saveMessage.textContent = "Contenido cargado. Puedes comenzar a editar.";
-  } catch (error) {
-    setStatus("Sin conexión", "error");
-    saveMessage.textContent = error.message;
-  }
-}
-
-document.getElementById("contentForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!currentContent) return;
-  saveButton.disabled = true;
-  saveButton.textContent = "Guardando…";
-  saveMessage.textContent = "Enviando cambios a GitHub…";
-  try {
-    const updated = readFields();
-    const response = await fetch("/api/content", {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(updated)
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "No se pudieron guardar los cambios.");
-    currentContent = updated;
-    setStatus("Guardado", "ok");
-    saveMessage.textContent = result.message || "Cambios guardados correctamente.";
-  } catch (error) {
-    setStatus("Error al guardar", "error");
-    saveMessage.textContent = error.message;
-  } finally {
-    saveButton.disabled = false;
-    saveButton.textContent = "Guardar cambios";
-  }
-});
-
-document.getElementById("reload").addEventListener("click", loadContent);
-loadContent();
+const $ = name => document.querySelector(`[name="${name}"]`);
+const statusEl=document.getElementById("status"),saveMessage=document.getElementById("saveMessage"),saveButton=document.getElementById("saveButton");
+let currentContent=null;
+function setStatus(message,state=""){statusEl.textContent=message;statusEl.className="status "+state;}
+function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function makeField(labelText,value,max=300){const label=node("label","",labelText),input=node("input");input.value=value||"";input.maxLength=max;label.append(input);return {label,input};}
+function renderServices(){const holder=document.getElementById("servicesEditor");holder.replaceChildren();(currentContent.services||[]).forEach((s,i)=>{const row=node("div","service-row"),head=node("div","item-head");head.append(node("strong","","Servicio "+(i+1)));const del=node("button","remove-button","Eliminar");del.type="button";del.addEventListener("click",()=>{currentContent.services.splice(i,1);renderServices();});head.append(del);const t=makeField("Nombre del servicio",s.title,100),d=makeField("Descripción",s.description,500);d.input=node("textarea");d.input.rows=3;d.input.maxLength=500;d.input.value=s.description||"";d.label.replaceChildren(document.createTextNode("Descripción"),d.input);row.append(head,t.label,d.label);holder.append(row);});}
+function renderGallery(){const holder=document.getElementById("galleryEditor");holder.replaceChildren();(currentContent.gallery||[]).forEach((item,i)=>{const card=node("div","gallery-row"),head=node("div","item-head");head.append(node("strong","","Proyecto "+(i+1)));const del=node("button","remove-button","Eliminar");del.type="button";del.addEventListener("click",()=>{currentContent.gallery.splice(i,1);renderGallery();});head.append(del);
+const preview=node("img","photo-preview");preview.alt="Vista previa";preview.src=item.image||"";
+const fileLabel=node("label","","Cambiar fotografía");const file=node("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";file.addEventListener("change",async()=>{if(file.files[0]){try{saveMessage.textContent="Optimizando y subiendo imagen…";const path=await uploadImage(file.files[0]);item.image=path;preview.src=path;saveMessage.textContent="Foto subida. Recuerda guardar los cambios del portafolio.";}catch(e){saveMessage.textContent=e.message;}}});fileLabel.append(file);
+const title=makeField("Título",item.title,100),category=makeField("Categoría",item.category,60),description=makeField("Descripción (opcional)",item.description,250);
+card.append(head,preview,fileLabel,title.label,category.label,description.label);holder.append(card);});}
+function setFields(data){$("heroEyebrow").value=data.hero?.eyebrow||"";$("heroTitle").value=data.hero?.title||"";$("heroDescription").value=data.hero?.description||"";$("aboutTitle").value=data.about?.title||"";$("aboutP1").value=data.about?.paragraphs?.[0]||"";$("aboutP2").value=data.about?.paragraphs?.[1]||"";$("aboutP3").value=data.about?.paragraphs?.[2]||"";$("owner1Name").value=data.owners?.[0]?.name||"";$("owner1Description").value=data.owners?.[0]?.description||"";$("owner2Name").value=data.owners?.[1]?.name||"";$("owner2Description").value=data.owners?.[1]?.description||"";$("whatsapp").value=data.contact?.whatsapp||"";$("instagram").value=data.contact?.instagram||"";$("facebook").value=data.contact?.facebook||"";renderServices();renderGallery();}
+function readFields(){const data=structuredClone(currentContent);data.hero={eyebrow:$("heroEyebrow").value.trim(),title:$("heroTitle").value.trim(),description:$("heroDescription").value.trim()};data.about={eyebrow:data.about?.eyebrow||"02 / Nuestra identidad",title:$("aboutTitle").value.trim(),paragraphs:[$("aboutP1").value.trim(),$("aboutP2").value.trim(),$("aboutP3").value.trim()]};data.owners=[{name:$("owner1Name").value.trim(),description:$("owner1Description").value.trim()},{name:$("owner2Name").value.trim(),description:$("owner2Description").value.trim()}];data.services=[...document.querySelectorAll(".service-row")].map(row=>({title:row.querySelector("input").value.trim(),description:row.querySelector("textarea").value.trim()}));data.gallery=[...document.querySelectorAll(".gallery-row")].map((row,i)=>({image:data.gallery[i]?.image||"",title:row.querySelectorAll("input:not([type=file])")[0].value.trim(),category:row.querySelectorAll("input:not([type=file])")[1].value.trim(),description:row.querySelector("textarea")?.value.trim()||""}));data.contact={whatsapp:$("whatsapp").value.replace(/\D/g,""),instagram:$("instagram").value.trim(),facebook:$("facebook").value.trim()};return data;}
+async function uploadImage(file){if(file.size>15*1024*1024)throw new Error("La imagen original supera 15 MB.");const bitmap=await createImageBitmap(file);const max=1800,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.82));if(!blob)throw new Error("No se pudo optimizar la imagen.");if(blob.size>4*1024*1024)throw new Error("La imagen optimizada supera 4 MB. Prueba con otra foto.");const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(",")[1]);reader.onerror=reject;reader.readAsDataURL(blob);});const response=await fetch("/api/upload",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:file.name.replace(/\.[^.]+$/,""),data:base64})});const result=await response.json();if(!response.ok)throw new Error(result.error||"No se pudo subir la foto.");return result.path;}
+async function loadContent(){setStatus("Cargando contenido…");try{const response=await fetch("/api/content",{cache:"no-store"}),data=await response.json();if(!response.ok)throw new Error(data.error||"No se pudo cargar el contenido.");currentContent=data;currentContent.services||=[];currentContent.gallery||=[];setFields(data);setStatus("Conectado","ok");saveMessage.textContent="Contenido cargado. Puedes comenzar a editar.";}catch(error){setStatus("Sin conexión","error");saveMessage.textContent=error.message;}}
+document.getElementById("addService").addEventListener("click",()=>{currentContent.services.push({title:"Nuevo servicio",description:"Descripción del servicio."});renderServices();});
+document.getElementById("addGallery").addEventListener("click",()=>{currentContent.gallery.push({image:"",title:"Nuevo proyecto",category:"Retratos",description:""});renderGallery();});
+document.getElementById("contentForm").addEventListener("submit",async event=>{event.preventDefault();if(!currentContent)return;saveButton.disabled=true;saveButton.textContent="Guardando…";saveMessage.textContent="Enviando cambios a GitHub…";try{const updated=readFields();if(updated.gallery.some(x=>!x.image))throw new Error("Agrega una fotografía a cada proyecto antes de guardar.");if(updated.services.some(x=>!x.title)||updated.gallery.some(x=>!x.title))throw new Error("Completa los títulos de servicios y proyectos.");const response=await fetch("/api/content",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(updated)}),result=await response.json();if(!response.ok)throw new Error(result.error||"No se pudieron guardar los cambios.");currentContent=updated;setStatus("Guardado","ok");saveMessage.textContent=result.message||"Cambios guardados correctamente.";}catch(error){setStatus("Error al guardar","error");saveMessage.textContent=error.message;}finally{saveButton.disabled=false;saveButton.textContent="Guardar cambios";}});
+document.getElementById("reload").addEventListener("click",loadContent);loadContent();
