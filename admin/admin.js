@@ -27,25 +27,27 @@ function addItem(listName,item,render){
 }
 document.getElementById("addService").addEventListener("click",()=>addItem("services",{title:"Nuevo servicio",description:"Describe este servicio."},renderServices));
 document.getElementById("addGallery").addEventListener("click",()=>addItem("gallery",{image:"",title:"Nuevo proyecto",category:"Retratos",description:""},renderGallery));
-document.getElementById("galleryBulkUpload").addEventListener("change",async event=>{
- const input=event.currentTarget,files=[...input.files],category=document.getElementById("galleryBulkCategory").value,status=document.getElementById("galleryBulkStatus");
- if(!files.length)return;
- if(!currentContent){status.textContent="Espera a que el contenido termine de cargar.";input.value="";return;}
- input.disabled=true;let added=0;
- try{
-  for(let i=0;i<files.length;i++){
-   status.textContent="Subiendo fotografía "+(i+1)+" de "+files.length+" a "+category+"…";
-   const path=await uploadImage(files[i]);
-   const title=files[i].name.replace(/\\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\\s+/g," ").trim();
-   currentContent.gallery.push({image:path,title:title||category,category,description:""});
-   added++;
-  }
-  renderGallery();markDirty();
-  status.textContent="¡Listo! Se agregaron "+added+" fotografías a "+category+". Pulsa Guardar cambios.";
- }catch(error){
-  renderGallery();markDirty();
-  status.textContent="Se subieron "+added+" de "+files.length+". "+error.message+" Puedes volver a seleccionar las que faltan.";
- }finally{input.disabled=false;input.value="";}
+document.querySelectorAll("[data-gallery-category]").forEach(input=>{
+ input.addEventListener("change",async event=>{
+  const control=event.currentTarget,files=[...control.files],category=control.dataset.galleryCategory,status=control.closest(".gallery-category-line").querySelector("small");
+  if(!files.length)return;
+  if(!currentContent){status.textContent="Espera a que el contenido termine de cargar.";control.value="";return;}
+  control.disabled=true;let added=0;
+  try{
+   for(let i=0;i<files.length;i++){
+    status.textContent="Subiendo "+(i+1)+" de "+files.length+"…";
+    const path=await uploadImage(files[i]);
+    const title=files[i].name.replace(/\\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\\s+/g," ").trim();
+    currentContent.gallery.push({image:path,title:title||category,category,description:""});
+    added++;
+   }
+   renderGallery();markDirty();
+   status.textContent=added+" fotografías agregadas a "+category+". Pulsa Guardar cambios.";
+  }catch(error){
+   renderGallery();markDirty();
+   status.textContent="Se subieron "+added+" de "+files.length+". "+error.message+" Selecciona nuevamente las pendientes.";
+  }finally{control.disabled=false;control.value="";}
+ });
 });
 document.getElementById("addPackage").addEventListener("click",()=>addItem("packages",{eyebrow:"Nuevo paquete",title:"Nuevo paquete",description:"Describe lo que incluye.",price:"Consultar precio",featured:false},renderPackages));
 document.getElementById("addExperience").addEventListener("click",()=>addItem("experiences",{title:"Nueva experiencia",description:"Describe esta experiencia.",image:""},renderExperiences));
