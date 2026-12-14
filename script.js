@@ -30,10 +30,13 @@ document.addEventListener("DOMContentLoaded",()=>{
   const heading=document.createElement("h3");heading.className="gallery-category-title";heading.textContent=category;
   const track=document.createElement("div");track.className="gallery-category-track";
   items.forEach(item=>{
-   const button=document.createElement("button");button.type="button";button.className="gallery-item reveal";button.dataset.full=item.image;button.setAttribute("aria-label","Ampliar "+(item.title||"fotografía"));
-   const img=document.createElement("img");img.src=item.image;img.alt=item.title||"Fotografía "+category;img.loading="lazy";
-   const caption=document.createElement("span");caption.textContent=item.title||category;button.append(img,caption);track.append(button);
-   if(observer)observer.observe(button);else button.classList.add("visible");
+   const imageList=Array.isArray(item.images)&&item.images.length?item.images:(item.image?[item.image]:[]);
+   imageList.forEach((imagePath,imageIndex)=>{
+    const button=document.createElement("button");button.type="button";button.className="gallery-item reveal";button.dataset.full=imagePath;button.setAttribute("aria-label","Ampliar "+(item.title||category)+" "+(imageIndex+1));
+    const img=document.createElement("img");img.src=imagePath;img.alt=(item.title||"Fotografía "+category)+" "+(imageIndex+1);img.loading="lazy";
+    const caption=document.createElement("span");caption.textContent=imageList.length>1?(item.title||category)+" · "+(imageIndex+1):(item.title||category);button.append(img,caption);track.append(button);
+    if(observer)observer.observe(button);else button.classList.add("visible");
+   });
   });
   section.append(heading,track);gallery.append(section);
  });
