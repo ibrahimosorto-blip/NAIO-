@@ -121,5 +121,12 @@
       "price": "Cotización personalizada",
       "featured": false
     }
+  ],
+  "experiences": [
+    {
+      "title": "Una experiencia para recordar.",
+      "description": "Desde el primer contacto hasta la entrega de tus fotografías, nuestro propósito es cuidar cada detalle y ofrecerte una experiencia profesional, cercana y memorable.",
+      "image": ""
+    }
   ]
 }
