@@ -2,7 +2,8 @@
   "hero": {
     "eyebrow": "01 / Bienvenidos a NAIO",
     "title": "El arte de capturar momentos especiales ahora",
-    "description": "Cada fotografía tiene una historia. Transformamos instantes especiales en recuerdos que merecen permanecer para siempre."
+    "description": "Cada fotografía tiene una historia. Transformamos instantes especiales en recuerdos que merecen permanecer para siempre.",
+    "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85"
   },
   "about": {
     "eyebrow": "02 / Nuestra identidad",
@@ -11,16 +12,19 @@
       "NAIO Photography Studio nace de la pasión por la fotografía y el deseo de conservar momentos que tienen un significado especial.",
       "Nuestra visión es ofrecer experiencias fotográficas donde la creatividad, la calidad y la atención a cada detalle sean protagonistas.",
       "Trabajamos para que cada sesión refleje la personalidad y esencia de quienes confían en nosotros."
-    ]
+    ],
+    "image": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1000&q=85"
   },
   "owners": [
     {
       "name": "Ibrahim Osorto",
-      "description": "Ibrahim Osorto es cofundador de NAIO Photography Studio y comparte la pasión por convertir momentos importantes en recuerdos que perduran. Su mirada está puesta en la calidad de cada imagen, el cuidado de los detalles y una experiencia fotográfica profesional, auténtica y cercana. Junto al equipo de NAIO, impulsa una propuesta creativa en la que cada historia merece ser contada con sensibilidad y propósito."
+      "description": "Ibrahim Osorto es cofundador de NAIO Photography Studio y comparte la pasión por convertir momentos importantes en recuerdos que perduran. Su mirada está puesta en la calidad de cada imagen, el cuidado de los detalles y una experiencia fotográfica profesional, auténtica y cercana. Junto al equipo de NAIO, impulsa una propuesta creativa en la que cada historia merece ser contada con sensibilidad y propósito.",
+      "image": "assets/owner-1.webp"
     },
     {
       "name": "Amy Osorto",
-      "description": "Amy Osorto es cofundadora de NAIO Photography Studio y aporta calidez, sensibilidad y atención a la esencia de cada historia. Cree en el valor de los pequeños detalles y en la capacidad de una fotografía para conservar emociones genuinas. Su aporte al proyecto se refleja en el trato cercano y en el compromiso de crear un ambiente agradable, donde cada persona pueda sentirse cómoda y disfrutar plenamente de su sesión."
+      "description": "Amy Osorto es cofundadora de NAIO Photography Studio y aporta calidez, sensibilidad y atención a la esencia de cada historia. Cree en el valor de los pequeños detalles y en la capacidad de una fotografía para conservar emociones genuinas. Su aporte al proyecto se refleja en el trato cercano y en el compromiso de crear un ambiente agradable, donde cada persona pueda sentirse cómoda y disfrutar plenamente de su sesión.",
+      "image": "assets/owner-2.webp"
     }
   ],
   "services": [
