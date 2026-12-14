@@ -1,168 +1,29 @@
 // NAIO Photography Studio — JavaScript
-// WhatsApp oficial de NAIO. Formato internacional, solo números.
-let WHATSAPP_NUMBER = "50493674601";
-
-document.addEventListener("DOMContentLoaded", () => {
-  // Menú móvil
-  const menuButton = document.getElementById("menuButton");
-  const navLinks = document.getElementById("navLinks");
-
-  menuButton?.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("active");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-    menuButton.textContent = isOpen ? "×" : "☰";
-    menuButton.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-  });
-
-  navLinks?.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("active");
-      menuButton?.setAttribute("aria-expanded", "false");
-      if (menuButton) {
-        menuButton.textContent = "☰";
-        menuButton.setAttribute("aria-label", "Abrir menú");
-      }
-    });
-  });
-
-  // Año automático
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Animaciones al entrar en pantalla
-  const revealElements = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    revealElements.forEach(element => observer.observe(element));
-  } else {
-    revealElements.forEach(element => element.classList.add("visible"));
-  }
-
-  // Galería ampliable
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lightboxImage");
-  const closeButton = document.getElementById("closeLightbox");
-
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    lightboxImage.removeAttribute("src");
-  }
-
-  document.querySelectorAll(".gallery-item").forEach(item => {
-    item.addEventListener("click", () => {
-      const image = item.querySelector("img");
-      lightboxImage.src = item.dataset.full || image.src;
-      lightboxImage.alt = image.alt;
-      lightbox.hidden = false;
-      closeButton?.focus();
-    });
-  });
-
-  closeButton?.addEventListener("click", closeLightbox);
-  lightbox?.addEventListener("click", event => {
-    if (event.target === lightbox) closeLightbox();
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeLightbox();
-  });
-
-  // Enlaces de WhatsApp: el número se configura una sola vez arriba.
-  document.querySelectorAll("[data-whatsapp]").forEach(link => {
-    link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
-  });
-
-  // Formulario: prepara mensaje y lo abre en WhatsApp.
-  const bookingForm = document.getElementById("bookingForm");
-  bookingForm?.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const form = new FormData(bookingForm);
-    const details = [
-      "Hola NAIO Photography Studio. Quiero solicitar una reservación.",
-      "",
-      `Nombre: ${form.get("name")}`,
-      `Teléfono: ${form.get("phone")}`,
-      `Servicio: ${form.get("service")}`,
-      `Fecha preferida: ${form.get("date") || "Por definir"}`,
-      `Detalles: ${form.get("message") || "Sin comentarios"}`
-    ].join("\n");
-
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(details)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  });
-
-  // Contenido editable: se publica desde content/site.json.
-  fetch("/content/site.json", { cache: "no-store" })
-    .then(response => response.ok ? response.json() : Promise.reject(new Error("No se pudo cargar el contenido")))
-    .then(data => {
-      const heroTitle = document.getElementById("editableHeroTitle");
-      if (heroTitle && data.hero?.title) heroTitle.textContent = data.hero.title;
-      const heroDescription = document.getElementById("editableHeroDescription");
-      if (heroDescription && data.hero?.description) heroDescription.textContent = data.hero.description;
-
-      const aboutTitle = document.getElementById("editableAboutTitle");
-      if (aboutTitle && data.about?.title) aboutTitle.textContent = data.about.title;
-      (data.about?.paragraphs || []).forEach((paragraph, index) => {
-        const element = document.querySelector(`[data-about-paragraph="${index}"]`);
-        if (element) element.textContent = paragraph;
-      });
-
-      (data.owners || []).forEach((owner, index) => {
-        const name = document.querySelector(`[data-owner-name="${index}"]`);
-        const description = document.querySelector(`[data-owner-description="${index}"]`);
-        if (name) name.textContent = owner.name || "";
-        if (description) description.textContent = owner.description || "";
-      });
-
-      const servicesGrid = document.getElementById("editableServices");
-      if (servicesGrid && Array.isArray(data.services)) {
-        servicesGrid.replaceChildren();
-        data.services.forEach((service, index) => {
-          const card = document.createElement("article");
-          card.className = "service-card reveal";
-          const number = document.createElement("span");
-          number.className = "service-number";
-          number.textContent = String(index + 1).padStart(2, "0");
-          const title = document.createElement("h3");
-          title.textContent = service.title || "";
-          const description = document.createElement("p");
-          description.textContent = service.description || "";
-          card.append(number, title, description);
-          servicesGrid.append(card);
-          if ("IntersectionObserver" in window) {
-            const observer = new IntersectionObserver(entries => {
-              entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add("visible");
-                  observer.unobserve(entry.target);
-                }
-              });
-            }, { threshold: 0.12 });
-            observer.observe(card);
-          } else {
-            card.classList.add("visible");
-          }
-        });
-      }
-
-      if (data.contact?.whatsapp) WHATSAPP_NUMBER = data.contact.whatsapp;
-      document.querySelectorAll("[data-whatsapp]").forEach(link => {
-        link.href = `https://wa.me/${WHATSAPP_NUMBER}`;
-      });
-      const instagram = document.querySelector('.social-links a[href*="instagram.com"]');
-      const facebook = document.querySelector('.social-links a[href*="facebook.com"]');
-      if (instagram && data.contact?.instagram) instagram.href = data.contact.instagram;
-      if (facebook && data.contact?.facebook) facebook.href = data.contact.facebook;
-    })
-    .catch(error => console.warn("NAIO content:", error.message));
-
+let WHATSAPP_NUMBER="50493674601";
+document.addEventListener("DOMContentLoaded",()=>{
+ const menuButton=document.getElementById("menuButton"),navLinks=document.getElementById("navLinks");
+ menuButton?.addEventListener("click",()=>{const open=navLinks.classList.toggle("active");menuButton.setAttribute("aria-expanded",String(open));menuButton.textContent=open?"×":"☰";});
+ navLinks?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("active");menuButton?.setAttribute("aria-expanded","false");if(menuButton)menuButton.textContent="☰";}));
+ const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+ const observer="IntersectionObserver"in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target);}}),{threshold:.12}):null;
+ document.querySelectorAll(".reveal").forEach(el=>observer?observer.observe(el):el.classList.add("visible"));
+ const lightbox=document.getElementById("lightbox"),lightboxImage=document.getElementById("lightboxImage");
+ function closeLightbox(){if(lightbox){lightbox.hidden=true;lightboxImage.removeAttribute("src");}}
+ document.getElementById("closeLightbox")?.addEventListener("click",closeLightbox);
+ lightbox?.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox();});
+ function attachGallery(){document.querySelectorAll(".gallery-item").forEach(item=>item.addEventListener("click",()=>{const img=item.querySelector("img");lightboxImage.src=item.dataset.full||img.src;lightboxImage.alt=img.alt;lightbox.hidden=false;}));}
+ document.querySelectorAll("[data-whatsapp]").forEach(a=>a.href=`https://wa.me/${WHATSAPP_NUMBER}`);
+ document.getElementById("bookingForm")?.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const msg=["Hola NAIO Photography Studio. Quiero solicitar una reservación.","",`Nombre: ${f.get("name")}`,`Teléfono: ${f.get("phone")}`,`Servicio: ${f.get("service")}`,`Fecha preferida: ${f.get("date")||"Por definir"}`,`Detalles: ${f.get("message")||"Sin comentarios"}`].join("\n");window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer");});
+ fetch("/content/site.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(new Error("No se pudo cargar el contenido"))).then(data=>{
+ const put=(id,value)=>{const el=document.getElementById(id);if(el&&value)el.textContent=value;};
+ put("editableHeroTitle",data.hero?.title);put("editableHeroDescription",data.hero?.description);put("editableAboutTitle",data.about?.title);
+ (data.about?.paragraphs||[]).forEach((p,i)=>{const el=document.querySelector(`[data-about-paragraph="${i}"]`);if(el)el.textContent=p;});
+ (data.owners||[]).forEach((o,i)=>{const n=document.querySelector(`[data-owner-name="${i}"]`),d=document.querySelector(`[data-owner-description="${i}"]`);if(n)n.textContent=o.name||"";if(d)d.textContent=o.description||"";});
+ const services=document.getElementById("editableServices");if(services&&Array.isArray(data.services)){services.replaceChildren();data.services.forEach((s,i)=>{const card=document.createElement("article");card.className="service-card reveal";const num=document.createElement("span");num.className="service-number";num.textContent=String(i+1).padStart(2,"0");const h=document.createElement("h3");h.textContent=s.title||"";const p=document.createElement("p");p.textContent=s.description||"";card.append(num,h,p);services.append(card);if(observer)observer.observe(card);else card.classList.add("visible");});}
+ const gallery=document.querySelector(".gallery");if(gallery&&Array.isArray(data.gallery)){gallery.replaceChildren();data.gallery.forEach(item=>{const button=document.createElement("button");button.type="button";button.className="gallery-item reveal";button.dataset.full=item.image;button.setAttribute("aria-label","Ampliar "+(item.title||"fotografía"));const img=document.createElement("img");img.src=item.image;img.alt=item.title||"Fotografía NAIO";const caption=document.createElement("span");caption.textContent=item.title||item.category||"NAIO";button.append(img,caption);gallery.append(button);if(observer)observer.observe(button);else button.classList.add("visible");});attachGallery();}
+ if(data.contact?.whatsapp)WHATSAPP_NUMBER=data.contact.whatsapp;document.querySelectorAll("[data-whatsapp]").forEach(a=>a.href=`https://wa.me/${WHATSAPP_NUMBER}`);
+ const ig=document.querySelector('.social-links a[href*="instagram.com"]'),fb=document.querySelector('.social-links a[href*="facebook.com"]');if(ig&&data.contact?.instagram)ig.href=data.contact.instagram;if(fb&&data.contact?.facebook)fb.href=data.contact.facebook;
+ }).catch(error=>console.warn("NAIO content:",error.message));
+ attachGallery();
 });
