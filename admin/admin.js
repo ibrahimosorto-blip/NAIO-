@@ -37,7 +37,7 @@ document.getElementById("galleryBulkUpload").addEventListener("change",async eve
   for(let i=0;i<files.length;i++){
    status.textContent="Subiendo fotografía "+(i+1)+" de "+files.length+"…";
    const path=await uploadImage(files[i]);
-   const title=files[i].name.replace(/\\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\\s+/g," ").trim();
+   const title=files[i].name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\s+/g," ").trim();
    currentContent.gallery.push({image:path,title:title||category,category,description:""});
    added++;
   }
