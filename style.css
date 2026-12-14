@@ -202,3 +202,19 @@ button, input, select, textarea { font: inherit; }
 @media(max-width:600px){.gallery-category-track .gallery-item{flex-basis:82vw}}
 .gallery-bulk-upload{padding:18px;border:1px solid var(--line);border-radius:7px;background:#fffdfa;margin:18px 0}
 .gallery-bulk-upload .upload-tip{margin-bottom:0}
+
+/* NAIO portfolio: editorial category sections and responsive photo grids */
+.gallery.gallery-organized{display:grid;grid-template-columns:1fr;gap:54px}
+.gallery-category{min-width:0;padding-top:27px;border-top:1px solid var(--line)}
+.gallery-category-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.gallery-category-eyebrow{margin-bottom:7px;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:2.2px}
+.gallery-category-title{color:var(--ink);font-family:"Playfair Display",Georgia,serif;font-size:clamp(27px,3vw,36px);font-weight:500;line-height:1.15}
+.gallery-category-count{flex-shrink:0;padding-bottom:4px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:1.3px}
+.gallery-category-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gallery-category-track .gallery-item{width:100%;min-width:0;aspect-ratio:4/5}
+.gallery-category-track .gallery-item img{width:100%;height:100%;min-height:0;object-fit:cover}
+.gallery-category-track .gallery-item span{right:12px;bottom:14px;left:16px;font-size:18px;text-align:left}
+.gallery-category-track .gallery-item::after{inset:45% 0 0}
+.gallery-category-track .gallery-item:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:760px){.gallery.gallery-organized{gap:38px}.gallery-category-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.gallery-category{padding-top:21px}.gallery-category-heading{margin-bottom:15px}}
+@media(max-width:420px){.gallery-category-track{grid-template-columns:1fr}.gallery-category-track .gallery-item{aspect-ratio:4/5}.gallery-category-count{font-size:8px;letter-spacing:.7px}}
