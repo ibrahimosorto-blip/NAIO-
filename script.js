@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  gallery.replaceChildren();gallery.classList.add("gallery-organized");
  const normalizeCategory=value=>{const raw=(value||"Otros").trim();const key=raw.toLowerCase();const aliases={"retratos":"Portraits","portrait":"Portraits","portraits":"Portraits","bodas":"Weddings","wedding":"Weddings","weddings":"Weddings","eventos":"Events","event":"Events","events":"Events","celebraciones":"Celebrations","celebration":"Celebrations","celebrations":"Celebrations","newborn":"Newborn","creative":"Creative"};return aliases[key]||raw;};
  const groups=new Map();
- data.gallery.forEach(item=>{const category=normalizeCategory(item.category||item.title);if(!groups.has(category))groups.set(category,[]);groups.get(category).push(item);});
+ data.gallery.forEach(item=>{const category=normalizeCategory(item.title||item.category);if(!groups.has(category))groups.set(category,[]);groups.get(category).push(item);});
  const order=["Newborn","Portraits","Weddings","Events","Celebrations","Creative"];
  [...groups.keys()].sort((a,b)=>{const ai=order.indexOf(a),bi=order.indexOf(b);return (ai<0?99:ai)-(bi<0?99:bi);}).forEach((category,groupIndex)=>{
   const items=groups.get(category),section=document.createElement("section");section.className="gallery-category";
