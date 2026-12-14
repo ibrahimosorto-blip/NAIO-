@@ -186,3 +186,5 @@ button, input, select, textarea { font: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+.gallery.gallery-carousel{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;padding:8px 2px 22px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain}.gallery.gallery-carousel .gallery-item{flex:0 0 clamp(250px,32vw,390px);scroll-snap-align:start}.gallery.gallery-carousel::-webkit-scrollbar{height:8px}.gallery.gallery-carousel::-webkit-scrollbar-thumb{background:#c9a64b;border-radius:20px}.gallery.gallery-carousel::-webkit-scrollbar-track{background:#f2eadf;border-radius:20px}@media(max-width:600px){.gallery.gallery-carousel .gallery-item{flex-basis:82vw}}
