@@ -69,26 +69,26 @@
     <section class="section team" id="equipo">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">03 / Las personas detrás de NAIO</p>
-          <h2>Conócenos</h2>
+          <p class="eyebrow">03 / Conócenos</p>
+          <h2>Quiénes somos</h2>
           <span class="gold-rule"></span>
-          <p>Un proyecto construido con pasión por la imagen, la creatividad y los momentos que merecen ser recordados.</p>
+          <p>Somos el equipo que da vida a NAIO Photography Studio: una propuesta creada para contar historias, celebrar personas y conservar momentos que merecen permanecer.</p>
         </div>
         <div class="team-grid">
           <article class="team-card reveal">
-            <img src="assets/owner-1.webp" alt="Retrato de Ibrahim Osorto, propietario de NAIO Photography Studio">
+            <img src="assets/owner-1.webp" alt="Retrato de Ibrahim Osorto, cofundador de NAIO Photography Studio">
             <div class="team-copy">
               <p class="eyebrow">Equipo fundador</p>
               <h3>Ibrahim Osorto</h3>
-              <p>Propietario de NAIO Photography Studio y parte del equipo que impulsa este proyecto fotográfico. Su compromiso es contribuir al crecimiento del estudio y a la creación de recuerdos especiales para cada cliente.</p>
+              <p>Ibrahim Osorto es cofundador de NAIO Photography Studio y comparte la pasión por convertir momentos importantes en recuerdos que perduran. Su mirada está puesta en la calidad de cada imagen, el cuidado de los detalles y una experiencia fotográfica profesional, auténtica y cercana. Junto al equipo de NAIO, impulsa una propuesta creativa en la que cada historia merece ser contada con sensibilidad y propósito.</p>
             </div>
           </article>
           <article class="team-card reveal">
-            <img src="assets/owner-2.webp" alt="Retrato de Amy Osorto, propietaria de NAIO Photography Studio">
+            <img src="assets/owner-2.webp" alt="Retrato de Amy Osorto, cofundadora de NAIO Photography Studio">
             <div class="team-copy">
               <p class="eyebrow">Equipo fundador</p>
               <h3>Amy Osorto</h3>
-              <p>Propietaria de NAIO Photography Studio y parte fundamental de este proyecto. Contribuye a construir una experiencia cercana y especial para las personas que confían sus recuerdos al estudio.</p>
+              <p>Amy Osorto es cofundadora de NAIO Photography Studio y aporta calidez, sensibilidad y atención a la esencia de cada historia. Cree en el valor de los pequeños detalles y en la capacidad de una fotografía para conservar emociones genuinas. Su aporte al proyecto se refleja en el trato cercano y en el compromiso de crear un ambiente agradable, donde cada persona pueda sentirse cómoda y disfrutar plenamente de su sesión.</p>
             </div>
           </article>
         </div>
@@ -108,6 +108,7 @@
           <article class="service-card reveal"><span class="service-number">02</span><h3>Eventos</h3><p>Bodas, cumpleaños, graduaciones y celebraciones especiales.</p></article>
           <article class="service-card reveal"><span class="service-number">03</span><h3>Fotografía comercial</h3><p>Imágenes para empresas, productos, marcas y proyectos profesionales.</p></article>
           <article class="service-card reveal"><span class="service-number">04</span><h3>Familia</h3><p>Sesiones familiares y recuerdos que merecen conservarse.</p></article>
+          <article class="service-card reveal"><span class="service-number">05</span><h3>Fotografía de recién nacidos</h3><p>Sesiones newborn delicadas y cuidadosas para conservar los primeros días de tu bebé en imágenes llenas de ternura.</p></article>
         </div>
       </div>
     </section>
@@ -120,13 +121,13 @@
         <p>Selecciona una fotografía para verla en grande.</p>
       </div>
       <div class="gallery">
+        <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar fotografía newborn de recién nacido">
+          <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=85" alt="Fotografía newborn de un bebé recién nacido">
+          <span>Newborn</span>
+        </button>
         <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar retrato femenino">
           <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85" alt="Retrato femenino">
           <span>Portraits</span>
-        </button>
-        <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar retrato masculino">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85" alt="Retrato masculino">
-          <span>Personal</span>
         </button>
         <button class="gallery-item reveal" type="button" data-full="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=90" aria-label="Ampliar fotografía de boda">
           <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Fotografía de boda">
@@ -191,7 +192,7 @@
         <form class="booking-form" id="bookingForm">
           <div class="form-group"><label for="name">Nombre completo</label><input id="name" name="name" autocomplete="name" required placeholder="Tu nombre"></div>
           <div class="form-group"><label for="phone">Teléfono</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="Tu número"></div>
-          <div class="form-group"><label for="service">Tipo de sesión</label><select id="service" name="service" required><option value="">Seleccionar servicio</option><option>Retratos</option><option>Fotografía familiar</option><option>Eventos</option><option>Fotografía comercial</option><option>Otra consulta</option></select></div>
+          <div class="form-group"><label for="service">Tipo de sesión</label><select id="service" name="service" required><option value="">Seleccionar servicio</option><option>Retratos</option><option>Fotografía familiar</option><option>Eventos</option><option>Fotografía comercial</option><option>Newborn Photography (Fotografía de recién nacidos)</option><option>Otra consulta</option></select></div>
           <div class="form-group"><label for="date">Fecha preferida</label><input id="date" name="date" type="date"></div>
           <div class="form-group full"><label for="message">Cuéntanos sobre tu sesión</label><textarea id="message" name="message" rows="4" placeholder="Describe tu idea o evento..."></textarea></div>
           <button class="button button-red full" type="submit">Enviar solicitud por WhatsApp</button>
