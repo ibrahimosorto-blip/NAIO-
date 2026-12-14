@@ -24,7 +24,7 @@ export async function onRequestGet({ env }) {
   const response = await fetch(url, { headers: githubHeaders(env.GITHUB_TOKEN) });
   if (!response.ok) return json({ error: "No se pudo leer el contenido desde GitHub.", detail: await response.text() }, response.status);
   const file = await response.json();
-  const bytes = Uint8Array.from(atob(file.content.replace(/\\s/g, "")), c => c.charCodeAt(0));
+  const bytes = Uint8Array.from(atob(file.content.replace(/\s/g, "")), c => c.charCodeAt(0));
   const content = new TextDecoder().decode(bytes);
   return json(JSON.parse(content));
 }
@@ -49,7 +49,7 @@ export async function onRequestPut({ request, env }) {
   const current = await fetch(fileUrl, { headers });
   if (!current.ok) return json({ error: "No se pudo comprobar la versión actual del archivo en GitHub." }, current.status);
   const currentFile = await current.json();
-  const raw = JSON.stringify(content, null, 2) + "\\n";
+  const raw = JSON.stringify(content, null, 2) + "\n";
   const encoded = btoa(unescape(encodeURIComponent(raw)));
 
   const saved = await fetch(`${API_ROOT}/repos/${env.GITHUB_REPO}/contents/${path}`, {
