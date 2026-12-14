@@ -10,9 +10,12 @@
 .savebar{position:sticky;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;background:white;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 35px #51443c18;z-index:5}.savebar p{margin:0;color:var(--ink);font-size:12px;font-weight:600}.savebar span{display:block;margin-top:5px;color:var(--muted);font-size:10px}.save-button{padding:13px 22px;border:0;border-radius:4px;background:var(--red);color:white;font-size:12px;font-weight:700;cursor:pointer}.save-button:hover{background:var(--red-dark)}.save-button:disabled{opacity:.55;cursor:wait}footer{text-align:center;color:var(--muted);font-size:11px;padding:35px 0}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;height:auto;padding:20px 22px}.sidebar nav{display:flex;flex-wrap:wrap;margin-top:15px}.sidebar-note{display:none}.editor{padding:30px 18px 55px}.owner-editor{grid-template-columns:1fr}}@media(max-width:520px){.topbar{height:60px;padding:0 16px}.brand{font-size:21px}.top-actions{gap:10px}.top-actions a,.quiet{font-size:10px}.page-heading{align-items:flex-start;flex-direction:column}.page-heading h2{font-size:29px}.panel{padding:20px 17px}.savebar{align-items:stretch;flex-direction:column}.save-button{width:100%}.item-head{align-items:flex-start}.item-actions{flex-wrap:wrap}}
 
-/* Single, orderly bulk uploader */
-.gallery-bulk-upload{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(260px,1.5fr);gap:8px 18px;align-items:end;padding:20px;border:1px solid var(--line);border-radius:7px;background:#fffdfa;margin:18px 0 22px}
-.gallery-bulk-upload label{margin:0!important}
-.gallery-bulk-upload select,.gallery-bulk-upload input[type=file]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:5px;padding:11px 12px;background:white;color:var(--ink);font:400 13px "DM Sans"}
-.gallery-bulk-upload .upload-tip{grid-column:1/-1;margin:8px 0 0}
-@media(max-width:600px){.gallery-bulk-upload{grid-template-columns:1fr;padding:15px}.gallery-bulk-upload .upload-tip{grid-column:auto}}
+/* Ordered inline category upload rows */
+.gallery-category-list{display:grid;gap:0;margin:18px 0 22px;border-top:1px solid var(--line)}
+.gallery-category-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.9fr);align-items:center;gap:10px 22px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.gallery-category-line label{display:grid;gap:5px;margin:0!important}
+.gallery-category-line strong{font:500 16px "Playfair Display";color:var(--red)}
+.gallery-category-line label span{font-size:11px;font-weight:400;color:var(--muted)}
+.gallery-category-line input[type=file]{width:100%;padding:9px;border:1px solid var(--line);border-radius:5px;background:#fffdfa;font:400 11px "DM Sans"}
+.gallery-category-line small{grid-column:2;color:#28734a;font-size:11px;line-height:1.4}
+@media(max-width:600px){.gallery-category-line{grid-template-columns:1fr;gap:8px}.gallery-category-line small{grid-column:1}}
