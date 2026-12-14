@@ -1,115 +1,21 @@
-const $ = (name) => document.querySelector(`[name="${name}"]`);
-const statusEl = document.getElementById("status");
-const saveMessage = document.getElementById("saveMessage");
-const saveButton = document.getElementById("saveButton");
-let currentContent = null;
-
-function setStatus(message, state = "") {
-  statusEl.textContent = message;
-  statusEl.className = `status ${state}`;
-}
-
-function setFields(data) {
-  $("heroEyebrow").value = data.hero?.eyebrow || "";
-  $("heroTitle").value = data.hero?.title || "";
-  $("heroDescription").value = data.hero?.description || "";
-  $("aboutTitle").value = data.about?.title || "";
-  $("aboutP1").value = data.about?.paragraphs?.[0] || "";
-  $("aboutP2").value = data.about?.paragraphs?.[1] || "";
-  $("aboutP3").value = data.about?.paragraphs?.[2] || "";
-  $("owner1Name").value = data.owners?.[0]?.name || "";
-  $("owner1Description").value = data.owners?.[0]?.description || "";
-  $("owner2Name").value = data.owners?.[1]?.name || "";
-  $("owner2Description").value = data.owners?.[1]?.description || "";
-  $("whatsapp").value = data.contact?.whatsapp || "";
-  $("instagram").value = data.contact?.instagram || "";
-  $("facebook").value = data.contact?.facebook || "";
-
-  const holder = document.getElementById("servicesEditor");
-  holder.replaceChildren();
-  (data.services || []).forEach((service, index) => {
-    const wrapper = document.createElement("div");
-    wrapper.className = "service-row";
-    const heading = document.createElement("strong");
-    heading.textContent = `Servicio ${index + 1}`;
-    const title = document.createElement("label");
-    title.textContent = "Nombre del servicio";
-    const titleInput = document.createElement("input");
-    titleInput.dataset.serviceTitle = index;
-    titleInput.maxLength = 100;
-    titleInput.value = service.title || "";
-    title.append(titleInput);
-    const description = document.createElement("label");
-    description.textContent = "Descripción";
-    const descInput = document.createElement("textarea");
-    descInput.dataset.serviceDescription = index;
-    descInput.rows = 3;
-    descInput.maxLength = 500;
-    descInput.value = service.description || "";
-    description.append(descInput);
-    wrapper.append(heading, title, description);
-    holder.append(wrapper);
-  });
-}
-
-function readFields() {
-  const data = structuredClone(currentContent);
-  data.hero = { eyebrow: $("heroEyebrow").value.trim(), title: $("heroTitle").value.trim(), description: $("heroDescription").value.trim() };
-  data.about = { eyebrow: data.about?.eyebrow || "02 / Nuestra identidad", title: $("aboutTitle").value.trim(), paragraphs: [$("aboutP1").value.trim(), $("aboutP2").value.trim(), $("aboutP3").value.trim()] };
-  data.owners = [
-    { name: $("owner1Name").value.trim(), description: $("owner1Description").value.trim() },
-    { name: $("owner2Name").value.trim(), description: $("owner2Description").value.trim() }
-  ];
-  data.services = (data.services || []).map((service, index) => ({
-    title: document.querySelector(`[data-service-title="${index}"]`).value.trim(),
-    description: document.querySelector(`[data-service-description="${index}"]`).value.trim()
-  }));
-  data.contact = { whatsapp: $("whatsapp").value.replace(/\D/g, ""), instagram: $("instagram").value.trim(), facebook: $("facebook").value.trim() };
-  return data;
-}
-
-async function loadContent() {
-  setStatus("Cargando contenido…");
-  try {
-    const response = await fetch("/api/content", { cache: "no-store" });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "No se pudo cargar el contenido.");
-    currentContent = data;
-    setFields(data);
-    setStatus("Conectado", "ok");
-    saveMessage.textContent = "Contenido cargado. Puedes comenzar a editar.";
-  } catch (error) {
-    setStatus("Sin conexión", "error");
-    saveMessage.textContent = error.message;
-  }
-}
-
-document.getElementById("contentForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!currentContent) return;
-  saveButton.disabled = true;
-  saveButton.textContent = "Guardando…";
-  saveMessage.textContent = "Enviando cambios a GitHub…";
-  try {
-    const updated = readFields();
-    const response = await fetch("/api/content", {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(updated)
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "No se pudieron guardar los cambios.");
-    currentContent = updated;
-    setStatus("Guardado", "ok");
-    saveMessage.textContent = result.message || "Cambios guardados correctamente.";
-  } catch (error) {
-    setStatus("Error al guardar", "error");
-    saveMessage.textContent = error.message;
-  } finally {
-    saveButton.disabled = false;
-    saveButton.textContent = "Guardar cambios";
-  }
-});
-
-document.getElementById("reload").addEventListener("click", loadContent);
-loadContent();
+const $=name=>document.querySelector(`[name="${name}"]`);
+const statusEl=document.getElementById("status"),saveMessage=document.getElementById("saveMessage"),saveButton=document.getElementById("saveButton");
+let currentContent=null;
+function setStatus(message,state=""){statusEl.textContent=message;statusEl.className="status "+state;}
+function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function field(labelText,value,max=500,tag="input"){const label=element("label","",labelText),input=element(tag);input.value=value||"";input.maxLength=max;if(tag==="textarea")input.rows=3;label.append(input);return {label,input};}
+function bindValue(input,obj,key){input.addEventListener("input",()=>{obj[key]=input.value;});}
+function uploadControl(item,previewAlt){const wrap=element("div","upload-control"),label=element("label","","Fotografía");const file=element("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";const preview=element("img","photo-preview");preview.alt=previewAlt;preview.hidden=!item.image;if(item.image)preview.src=item.image;file.addEventListener("change",async()=>{if(!file.files?.[0])return;file.disabled=true;saveMessage.textContent="Optimizando y subiendo fotografía…";try{item.image=await uploadImage(file.files[0]);preview.src=item.image;preview.hidden=false;saveMessage.textContent="Fotografía subida. Pulsa Guardar cambios para publicarla.";}catch(error){saveMessage.textContent=error.message;}finally{file.disabled=false;}});label.append(file);wrap.append(label,preview);return wrap;}
+function renderServices(){const holder=document.getElementById("servicesEditor");holder.replaceChildren();(currentContent.services||[]).forEach((item,i)=>{const row=element("div","managed-row"),head=element("strong","","Servicio "+(i+1)),t=field("Nombre",item.title,100),d=field("Descripción",item.description,500,"textarea");bindValue(t.input,item,"title");bindValue(d.input,item,"description");row.append(head,t.label,d.label);holder.append(row);});}
+function renderGallery(){const holder=document.getElementById("galleryEditor");holder.replaceChildren();(currentContent.gallery||[]).forEach((item,i)=>{const row=element("div","managed-row"),head=element("div","item-head");head.append(element("strong","","Fotografía "+(i+1)));const remove=element("button","remove-button","Eliminar");remove.type="button";remove.addEventListener("click",()=>{currentContent.gallery.splice(i,1);renderGallery();});head.append(remove);const title=field("Título",item.title,100),category=field("Categoría",item.category,60),description=field("Descripción (opcional)",item.description,250,"textarea");bindValue(title.input,item,"title");bindValue(category.input,item,"category");bindValue(description.input,item,"description");row.append(head,uploadControl(item,"Vista previa de fotografía"),title.label,category.label,description.label);holder.append(row);});}
+function renderPackages(){const holder=document.getElementById("packagesEditor");holder.replaceChildren();(currentContent.packages||[]).forEach((item,i)=>{const row=element("div","managed-row"),head=element("div","item-head");head.append(element("strong","","Paquete "+(i+1)));const remove=element("button","remove-button","Eliminar");remove.type="button";remove.addEventListener("click",()=>{currentContent.packages.splice(i,1);renderPackages();});head.append(remove);const eyebrow=field("Etiqueta",item.eyebrow,80),title=field("Nombre del paquete",item.title,100),description=field("Descripción",item.description,500,"textarea"),price=field("Precio",item.price,100);[["eyebrow",eyebrow],["title",title],["description",description],["price",price]].forEach(([k,v])=>bindValue(v.input,item,k));const featured=element("label","check-label","Paquete destacado"),check=element("input");check.type="checkbox";check.checked=!!item.featured;check.addEventListener("change",()=>item.featured=check.checked);featured.prepend(check);row.append(head,eyebrow.label,title.label,description.label,price.label,featured);holder.append(row);});}
+function renderExperiences(){const holder=document.getElementById("experiencesEditor");holder.replaceChildren();(currentContent.experiences||[]).forEach((item,i)=>{const row=element("div","managed-row"),head=element("div","item-head");head.append(element("strong","","Experiencia "+(i+1)));const remove=element("button","remove-button","Eliminar");remove.type="button";remove.addEventListener("click",()=>{currentContent.experiences.splice(i,1);renderExperiences();});head.append(remove);const title=field("Título",item.title,140),description=field("Descripción o testimonio",item.description,700,"textarea");bindValue(title.input,item,"title");bindValue(description.input,item,"description");row.append(head,title.label,description.label,uploadControl(item,"Fotografía de la experiencia (opcional)"));holder.append(row);});}
+function setFields(data){$("heroEyebrow").value=data.hero?.eyebrow||"";$("heroTitle").value=data.hero?.title||"";$("heroDescription").value=data.hero?.description||"";$("aboutTitle").value=data.about?.title||"";$("aboutP1").value=data.about?.paragraphs?.[0]||"";$("aboutP2").value=data.about?.paragraphs?.[1]||"";$("aboutP3").value=data.about?.paragraphs?.[2]||"";$("owner1Name").value=data.owners?.[0]?.name||"";$("owner1Description").value=data.owners?.[0]?.description||"";$("owner2Name").value=data.owners?.[1]?.name||"";$("owner2Description").value=data.owners?.[1]?.description||"";$("whatsapp").value=data.contact?.whatsapp||"";$("instagram").value=data.contact?.instagram||"";$("facebook").value=data.contact?.facebook||"";$("experienceEyebrow").value=data.experience?.eyebrow||"06 / Experiencias";$("experienceTitle").value=data.experience?.title||"Tu historia importa";renderServices();renderGallery();renderPackages();renderExperiences();}
+function readFields(){const data=structuredClone(currentContent);data.hero={...data.hero,eyebrow:$("heroEyebrow").value.trim(),title:$("heroTitle").value.trim(),description:$("heroDescription").value.trim()};data.about={...data.about,title:$("aboutTitle").value.trim(),paragraphs:[$("aboutP1").value.trim(),$("aboutP2").value.trim(),$("aboutP3").value.trim()]};data.owners=[{...data.owners?.[0],name:$("owner1Name").value.trim(),description:$("owner1Description").value.trim()},{...data.owners?.[1],name:$("owner2Name").value.trim(),description:$("owner2Description").value.trim()}];data.contact={...data.contact,whatsapp:$("whatsapp").value.replace(/\D/g,""),instagram:$("instagram").value.trim(),facebook:$("facebook").value.trim()};data.experience={...data.experience,eyebrow:$("experienceEyebrow").value.trim(),title:$("experienceTitle").value.trim()};return data;}
+async function uploadImage(file){if(file.size>15*1024*1024)throw new Error("La imagen original supera 15 MB.");const bitmap=await createImageBitmap(file),scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.82));if(!blob||blob.size>4*1024*1024)throw new Error("No se pudo optimizar la imagen o supera 4 MB.");const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(",")[1]);reader.onerror=reject;reader.readAsDataURL(blob);});const response=await fetch("/api/upload",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:file.name.replace(/\.[^.]+$/,""),data:base64})});const result=await response.json();if(!response.ok)throw new Error(result.error||"No se pudo subir la fotografía.");return result.path;}
+async function loadContent(){setStatus("Cargando contenido…");try{const response=await fetch("/api/content",{cache:"no-store"}),data=await response.json();if(!response.ok)throw new Error(data.error||"No se pudo cargar el contenido.");currentContent=data;currentContent.services||=[];currentContent.gallery||=[];currentContent.packages||=[];currentContent.experiences=Array.isArray(data.experiences)?data.experiences:[{title:data.experience?.heading||"Una experiencia para recordar.",description:data.experience?.description||"",image:""}];setFields(data);setStatus("Conectado","ok");saveMessage.textContent="Contenido cargado. Puedes comenzar a editar.";}catch(error){setStatus("Sin conexión","error");saveMessage.textContent=error.message;}}
+document.getElementById("addGallery").addEventListener("click",()=>{currentContent.gallery.push({image:"",title:"Nuevo proyecto",category:"Retratos",description:""});renderGallery();});
+document.getElementById("addPackage").addEventListener("click",()=>{currentContent.packages.push({eyebrow:"Nuevo paquete",title:"Nuevo paquete",description:"Describe lo que incluye.",price:"Consultar precio",featured:false});renderPackages();});
+document.getElementById("addExperience").addEventListener("click",()=>{currentContent.experiences.push({title:"Nueva experiencia",description:"Describe esta experiencia fotográfica.",image:""});renderExperiences();});
+document.getElementById("contentForm").addEventListener("submit",async event=>{event.preventDefault();if(!currentContent)return;saveButton.disabled=true;saveButton.textContent="Guardando…";saveMessage.textContent="Enviando cambios a GitHub…";try{const updated=readFields();if(updated.gallery.some(x=>!x.title)||updated.packages.some(x=>!x.title)||updated.experiences.some(x=>!x.title))throw new Error("Completa los títulos de las fotografías, paquetes y experiencias.");const response=await fetch("/api/content",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(updated)}),result=await response.json();if(!response.ok)throw new Error(result.error||"No se pudieron guardar los cambios.");currentContent=updated;setStatus("Guardado","ok");saveMessage.textContent=result.message||"Cambios guardados correctamente.";}catch(error){setStatus("Error al guardar","error");saveMessage.textContent=error.message;}finally{saveButton.disabled=false;saveButton.textContent="Guardar cambios";}});
+document.getElementById("reload").addEventListener("click",loadContent);loadContent();
