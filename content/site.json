@@ -61,7 +61,11 @@
       "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90",
       "title": "Portraits",
       "category": "Retratos",
-      "description": ""
+      "description": "",
+      "images": [
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90",
+        "/assets/uploads/1797299754247-woman-3567600-1280.webp"
+      ]
     },
     {
       "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=90",
