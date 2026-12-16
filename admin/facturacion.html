@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>NAIO | Facturación</title><link rel="stylesheet" href="facturacion.css?v=1"><script src="facturacion.js?v=1" defer></script></head>
+<body>
+<header class="topbar"><a class="brand" href="/admin/">NAIO <span>FACTURACIÓN</span></a><nav><a href="/admin/">← Panel principal</a><a href="/" target="_blank" rel="noopener">Ver sitio ↗</a></nav></header>
+<main class="shell">
+  <section class="intro"><div><p class="eyebrow">NAIO PHOTOGRAPHY STUDIO</p><h1>Facturación</h1><p class="muted">Crea comprobantes comerciales, guarda el historial en la nube y prepara tus documentos para impresión.</p></div><span id="connection" class="pill">Conectando…</span></section>
+  <div class="workspace">
+    <section class="editor">
+      <div class="section-title"><div><h2 id="formTitle">Nueva factura</h2><p>Completa los datos del cliente y los servicios.</p></div><button type="button" class="ghost" id="newInvoice">＋ Nueva</button></div>
+      <div class="form-grid">
+        <label>Fecha de emisión<input id="issueDate" type="date" required></label><label>Fecha de vencimiento<input id="dueDate" type="date"></label>
+        <label class="wide">Nombre del cliente *<input id="clientName" maxlength="160" placeholder="Nombre completo o empresa" required></label>
+        <label>Identidad / RTN<input id="clientId" maxlength="40" placeholder="Opcional"></label><label>Teléfono<input id="clientPhone" maxlength="40"></label>
+        <label>Correo electrónico<input id="clientEmail" type="email" maxlength="120"></label><label>Moneda<select id="currency"><option value="HNL">Lempiras (L.)</option><option value="USD">Dólares (US$)</option></select></label>
+        <label class="wide">Dirección del cliente<input id="clientAddress" maxlength="220"></label>
+      </div>
+      <div class="line-head"><h3>Servicios y productos</h3><button type="button" class="text-button" id="addItem">＋ Agregar concepto</button></div>
+      <div id="items" class="items"></div>
+      <div class="form-grid totals-inputs">
+        <label>Descuento (valor)<input id="discount" type="number" min="0" step="0.01" value="0"></label>
+        <label>Impuesto (%)<input id="taxRate" type="number" min="0" max="100" step="0.01" value="0"></label>
+        <label>Monto recibido / abonado<input id="amountPaid" type="number" min="0" step="0.01" value="0"></label>
+        <label class="wide">Observaciones<textarea id="notes" rows="2" maxlength="500" placeholder="Gracias por confiar en NAIO Photography Studio."></textarea></label>
+      </div>
+      <div class="total-strip"><span>Total de la factura</span><strong id="grandTotal">L. 0.00</strong></div>
+      <div class="actions"><button type="button" class="primary" id="saveInvoice">Guardar factura</button><button type="button" class="ghost" id="printInvoice">Imprimir / Guardar PDF</button></div>
+      <p class="hint">Documento comercial interno. No constituye comprobante fiscal autorizado por el SAR.</p>
+      <p id="message" class="message" role="status"></p>
+    </section>
+    <aside class="history">
+      <div class="section-title"><div><h2>Historial</h2><p>Facturas guardadas en la nube.</p></div></div>
+      <input id="search" class="search" placeholder="Buscar por número o cliente…">
+      <div id="historyList" class="history-list"><p class="muted">Cargando facturas…</p></div>
+    </aside>
+  </div>
+  <section class="preview-wrap"><div class="section-title"><div><h2>Vista previa</h2><p>Así se verá el documento impreso.</p></div></div><article id="invoicePreview" class="invoice-paper"></article></section>
+</main>
+</body></html>
