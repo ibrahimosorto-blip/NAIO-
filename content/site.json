@@ -60,8 +60,7 @@
       "description": "",
       "images": [
         "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90",
-        "/assets/uploads/1797299754247-woman-3567600-1280.webp",
-        "/assets/uploads/1798657385869-seniorsession-136-1-1024x683.webp"
+        "/assets/uploads/1797299754247-woman-3567600-1280.webp"
       ]
     },
     {
@@ -91,7 +90,11 @@
       "image": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=90",
       "title": "Creative",
       "category": "Creative",
-      "description": ""
+      "description": "",
+      "images": [
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=90",
+        "/assets/uploads/1798657521017-seniorsession-136-1-1024x683.webp"
+      ]
     }
   ],
   "contact": {
