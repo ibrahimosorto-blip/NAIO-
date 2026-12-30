@@ -138,6 +138,13 @@
       "title": "Outdoor and Landscapes ",
       "description": "Disfruta de una experiencia fotográfica fuera del estudio, en escenarios naturales o lugares especiales de tu elección. Ofrecemos sesiones al aire libre que combinan luz natural, creatividad y espontaneidad para capturar momentos auténticos, retratos únicos y recuerdos llenos de vida.",
       "price": "Consultar precio",
+      "featured": false
+    },
+    {
+      "eyebrow": "06 / Weddings",
+      "title": "Wedding",
+      "description": "Documentamos la magia de uno de los días más importantes de sus vidas. En NAIO Photography Studio capturamos cada emoción, detalle y momento especial de su boda, desde los preparativos hasta las celebraciones, con un estilo elegante, natural y atemporal.",
+      "price": "Consultar precio",
       "featured": true
     }
   ],
