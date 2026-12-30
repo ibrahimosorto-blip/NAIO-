@@ -110,12 +110,12 @@
       "title": "Studio Photography",
       "description": "Una sesión ideal para retratos individuales y fotografías personales.",
       "price": "Consultar precio",
-      "featured": false
+      "featured": true
     },
     {
       "eyebrow": "02 / Premium",
-      "title": "Premium Session",
-      "description": "Una experiencia fotográfica con atención especial a cada detalle.",
+      "title": "Newborn & Family ",
+      "description": "La fotografía Newborn & Family está dedicada a preservar los momentos más especiales de la vida familiar. Desde la ternura de los primeros días de un recién nacido hasta las sonrisas, abrazos y conexiones que hacen única a cada familia.",
       "price": "Consultar precio",
       "featured": true
     },
