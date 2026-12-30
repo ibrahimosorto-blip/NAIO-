@@ -123,28 +123,28 @@
       "title": "Newborn & Family ",
       "description": "La fotografía Newborn & Family está dedicada a preservar los momentos más especiales de la vida familiar. Desde la ternura de los primeros días de un recién nacido hasta las sonrisas, abrazos y conexiones que hacen única a cada familia.",
       "price": "Consultar precio",
-      "featured": false
+      "featured": true
     },
     {
       "eyebrow": "03 / Events",
       "title": "Special Events",
       "description": "Cobertura fotográfica para ocasiones y celebraciones especiales.",
       "price": "Cotización personalizada",
-      "featured": false
+      "featured": true
     },
     {
       "eyebrow": "04 / Seniors ",
       "title": "Seniors photography",
       "description": "Celebra tu graduación con una sesión fotográfica profesional diseñada para destacar tu personalidad, estilo y logros. ",
       "price": "Consultar precio",
-      "featured": false
+      "featured": true
     },
     {
       "eyebrow": "05 / Outdoor",
       "title": "Outdoor and Landscapes ",
       "description": "Disfruta de una experiencia fotográfica fuera del estudio, en escenarios naturales o lugares especiales de tu elección. .",
       "price": "Consultar precio",
-      "featured": false
+      "featured": true
     },
     {
       "eyebrow": "06 / Weddings",
