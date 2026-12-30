@@ -25,7 +25,7 @@
   ],
   "services": [
     {
-      "title": "Retratos",
+      "title": "Retratos en Estudio ",
       "description": "Sesiones individuales, retratos personales, fotografía profesional y artística."
     },
     {
@@ -41,7 +41,7 @@
       "description": "Sesiones familiares y recuerdos que merecen conservarse."
     },
     {
-      "title": "Fotografía Newborn",
+      "title": "Fotografía Newborn & Family",
       "description": "Sesiones newborn delicadas y cuidadosas para conservar los primeros días de tu bebé en imágenes llenas de ternura."
     }
   ],
@@ -50,7 +50,7 @@
       "image": "/assets/uploads/1797277457950-mother-kissing-newborn-cheek-neutral-tones.webp",
       "title": "Newborn",
       "category": "Newborn",
-      "description": "",
+      "description": "La fotografía Newborn & Family está dedicada a preservar los momentos más especiales de la vida familiar. Desde la ternura de los primeros días de un recién nacido hasta las sonrisas, abrazos y conexiones que hacen única a cada familia.",
       "images": [
         "/assets/uploads/1797277457950-mother-kissing-newborn-cheek-neutral-tones.webp",
         "/assets/uploads/1797280896003-bebe-recien-nacido-envuelto-bufanda-azul-duer.webp",
@@ -61,7 +61,7 @@
       "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90",
       "title": "Portraits",
       "category": "Retratos",
-      "description": "",
+      "description": "En NAIO Photography Studio creamos retratos profesionales que resaltan tu personalidad, estilo y autenticidad. A través de una iluminación cuidadosamente diseñada y una dirección fotográfica personalizada, transformamos cada sesión en una experiencia",
       "images": [
         "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=90",
         "/assets/uploads/1797299754247-woman-3567600-1280.webp"
