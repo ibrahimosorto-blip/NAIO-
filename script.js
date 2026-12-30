@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    const imageList=Array.isArray(item.images)&&item.images.length?item.images:(item.image?[item.image]:[]);
    imageList.forEach((imagePath,imageIndex)=>{
     const button=document.createElement("button");button.type="button";button.className="gallery-item reveal";button.dataset.full=imagePath;button.setAttribute("aria-label","Ampliar "+(item.title||category)+" "+(imageIndex+1));
-    const img=document.createElement("img");img.src=imagePath;img.alt=(item.title||category)+" "+(imageIndex+1);img.loading="lazy";
+    const img=document.createElement("img");const resolvedImage=/^(https?:|data:|blob:)/i.test(imagePath)?imagePath:"https://naiophotography.com/"+String(imagePath).replace(/^\\/+|^\\.\\//g,"");img.src=resolvedImage;img.alt=(item.title||category)+" "+(imageIndex+1);img.loading="lazy";img.onerror=()=>{if(!img.dataset.naioRetry){img.dataset.naioRetry="1";const retry=new URL(resolvedImage);retry.searchParams.set("__naio_retry",String(Date.now()));img.src=retry.href;}};
     const caption=document.createElement("span");caption.textContent=imageList.length>1?(item.title||category)+" · "+String(imageIndex+1).padStart(2,"0"):(item.title||category);button.append(img,caption);track.append(button);
     if(observer)observer.observe(button);else button.classList.add("visible");
    });
